@@ -8,6 +8,10 @@
 
 # production
 /build
+/dist
+
+# private resume source
+/My Resume.docx
 
 # misc
 .DS_Store
