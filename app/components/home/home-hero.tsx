@@ -1,5 +1,4 @@
 import { useEffect, useState, type PointerEvent } from 'react'
-import { HeroParticles } from '@/components/home/hero-particles'
 import { avatarImage } from '@/lib/assets'
 import { HOME_HERO_TYPING } from '@/lib/constants'
 import { useTranslations } from '@/lib/messages'
@@ -22,7 +21,6 @@ export function HomeHero() {
 					}}
 				/>
 				<div className='absolute  pointer-events-none' />
-				<HeroParticles />
 			</div>
 
 			<div className='space-y-6 sm:space-y-8 ml-2'>
