@@ -64,17 +64,6 @@
 	}
 }
 
-@utility hero-particle-drift {
-	animation: hero-drift var(--hero-duration, 16s) ease-in-out infinite;
-	animation-delay: var(--hero-delay, 0s);
-	will-change: transform;
-}
-
-@utility hero-particle-glow {
-	animation: hero-glow calc(var(--hero-duration, 16s) * 0.7) ease-in-out infinite;
-	animation-delay: var(--hero-delay, 0s);
-}
-
 @utility app-ambient-float {
 	animation: ambient-float 24s ease-in-out infinite;
 	will-change: transform;
@@ -180,28 +169,6 @@
 
 		to {
 			translate: 0 400%;
-		}
-	}
-
-	@keyframes hero-drift {
-		0%,
-		100% {
-			transform: translate3d(0, 0, 0) scale(1);
-		}
-
-		50% {
-			transform: translate3d(20px, -16px, 0) scale(1.08);
-		}
-	}
-
-	@keyframes hero-glow {
-		0%,
-		100% {
-			opacity: 0.22;
-		}
-
-		50% {
-			opacity: 0.72;
 		}
 	}
 

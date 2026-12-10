@@ -5,31 +5,6 @@ export const HOME_HERO_TYPING = {
 	roleSwitchDelayMs: 220
 } as const
 
-export const HOME_HERO_PARTICLES = [
-	{ left: '8%', top: '18%', size: 8, delay: '0s', duration: '14s' },
-	{ left: '18%', top: '68%', size: 5, delay: '1.2s', duration: '16s' },
-	{ left: '28%', top: '36%', size: 4, delay: '0.8s', duration: '12s' },
-	{ left: '42%', top: '14%', size: 6, delay: '2s', duration: '15s' },
-	{ left: '58%', top: '74%', size: 7, delay: '1.5s', duration: '18s' },
-	{ left: '64%', top: '28%', size: 4, delay: '2.4s', duration: '13s' },
-	{ left: '76%', top: '16%', size: 6, delay: '0.6s', duration: '17s' },
-	{ left: '84%', top: '52%', size: 5, delay: '1.8s', duration: '14s' },
-	{ left: '90%', top: '24%', size: 8, delay: '2.8s', duration: '19s' }
-] as const
-
-export const HOME_HERO_PARTICLE_STREAKS = [
-	{
-		className: 'hero-particle-drift absolute left-[14%] top-[52%] hidden h-px w-28 bg-linear-to-r from-cyan-300/0 via-cyan-300/18 to-cyan-300/0 sm:block',
-		delay: '0.4s',
-		duration: '18s'
-	},
-	{
-		className: 'hero-particle-drift absolute right-[8%] top-[38%] hidden h-px w-24 bg-linear-to-r from-sky-300/0 via-sky-300/16 to-sky-300/0 lg:block',
-		delay: '1.4s',
-		duration: '20s'
-	}
-] as const
-
 export const SITE_HEADER_SCROLL_OFFSET_PX = 20
 export const SITE_HEADER_HIDE_OFFSET_PX = 80
 

@@ -1,3 +1,4 @@
+import { ParticleField } from '@/components/particle-field'
 import { APP_BACKGROUND_BEAMS, APP_BACKGROUND_GLOWS, APP_BACKGROUND_NODES, APP_BACKGROUND_STREAKS } from '@/lib/constants'
 
 export function AppBackground() {
@@ -61,6 +62,7 @@ export function AppBackground() {
 						/>
 					))}
 				</div>
+				<ParticleField />
 			</div>
 
 			<div aria-hidden className='app-scroll-drift pointer-events-none absolute inset-x-0 top-0 -z-10 h-screen overflow-hidden [--scroll-drift:800px]'>
