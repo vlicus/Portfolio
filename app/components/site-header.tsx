@@ -4,12 +4,12 @@ import { Link, useLoaderData, useRouter, useRouterState } from '@tanstack/react-
 import { Button } from '@components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import { cvImage, resumeFile } from '@lib/assets'
+import { cvImage } from '@lib/assets'
 import { SITE_HEADER_HIDE_OFFSET_PX, SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@lib/constants'
 import { useI18n } from '@lib/i18n'
 import { normalizeLocale } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
-import { name, portfolioRepoUrl } from '@lib/site'
+import { name, portfolioRepoUrl, resumeUrl } from '@lib/site'
 import { cn } from '@lib/utils'
 // import { logoImage } from '@lib/assets'
 
@@ -177,8 +177,7 @@ export function SiteHeader() {
 									pillClassName,
 									'hidden size-11 shrink-0 items-center justify-center self-center rounded-full text-cyan-200 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:text-cyan-100 lg:flex'
 								)}
-								download
-								href={resumeFile}>
+								href={resumeUrl}>
 								<Download className='size-4' />
 							</a>
 						</TooltipTrigger>
@@ -220,8 +219,7 @@ export function SiteHeader() {
 				})}
 				<a
 					className='flex min-w-16 flex-col items-center gap-1 rounded-2xl border border-transparent px-3 py-2 text-[0.6875rem] font-medium whitespace-nowrap text-stone-300 transition duration-200 hover:bg-cyan-300/10 hover:text-white'
-					download
-					href={resumeFile}>
+					href={resumeUrl}>
 					<Download className='size-5' />
 					{resumeLabel}
 				</a>

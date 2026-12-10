@@ -1,4 +1,5 @@
-import { resumeFile, cvImage } from '@lib/assets'
+import { cvImage } from '@lib/assets'
+import { resumeUrl } from '@lib/site'
 import { useTranslations } from '@lib/messages'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
@@ -29,7 +30,7 @@ export function ResumePanel() {
 						<a
 							aria-label={ariaLabel}
 							className='group relative block w-full max-w-3xl transition hover:-translate-y-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950'
-							href={resumeFile}
+							href={resumeUrl}
 							rel='noopener noreferrer'
 							target='_blank'>
 							<div className='absolute inset-x-4 top-4 -z-10 h-full rounded-4xl bg-cyan-300/8 blur-3xl transition duration-500 group-hover:bg-cyan-300/12 sm:inset-x-8 sm:top-6' />
