@@ -14,10 +14,11 @@ export function AboutHero() {
 				<div aria-hidden className='h-px w-24 bg-linear-to-r from-cyan-300/80 to-transparent' />
 			</div>
 
-			<div className='relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.04))] px-6 shadow-xl shadow-slate-950/30 backdrop-blur sm:px-8'>
-				<div aria-hidden className='absolute inset-x-0 top-0 -z-10 h-20 bg-[linear-gradient(180deg,rgba(34,211,238,0.12),transparent)]' />
+			<div className='app-panel relative isolate overflow-hidden px-6 sm:px-8'>
+				<div aria-hidden className='absolute left-3 top-3 size-6 rounded-tl-lg border-l-2 border-t-2 border-cyan-300/60' />
+				<div aria-hidden className='absolute bottom-3 right-3 size-6 rounded-br-lg border-b-2 border-r-2 border-cyan-300/60' />
 				{paragraphs.map((paragraph, index) => (
-					<div key={paragraph} className='grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-t border-white/10 py-6 first:border-t-0 sm:gap-6'>
+					<div key={paragraph} className='grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-t border-cyan-300/10 py-6 first:border-t-0 sm:gap-6'>
 						<span aria-hidden className='font-mono text-sm leading-7 text-cyan-300'>
 							{String(index + 1).padStart(2, '0')}
 						</span>

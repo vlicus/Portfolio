@@ -89,6 +89,11 @@
 	}
 }
 
+/* Shared card surface: tinted with the page palette instead of white glass, so it follows both themes. */
+@utility app-panel {
+	@apply rounded-[1.75rem] border border-cyan-300/12 bg-slate-950/55 shadow-xl shadow-slate-950/30 backdrop-blur;
+}
+
 @utility app-ambient-float {
 	animation: ambient-float 24s ease-in-out infinite;
 	will-change: transform;

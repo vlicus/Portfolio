@@ -39,31 +39,35 @@ export function AboutStack() {
 
 	return (
 		<section className='grid gap-6 lg:grid-cols-2'>
-			<div className='relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.04))] p-6 shadow-xl shadow-slate-950/30 backdrop-blur'>
-				<div aria-hidden className='absolute inset-0 -z-10'>
-					<div className='absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(34,211,238,0.12),transparent)]' />
-					<div className='absolute -right-10 top-10 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
-				</div>
+			<div className='app-panel relative isolate overflow-hidden p-6'>
+				<div
+					aria-hidden
+					className='absolute inset-0 -z-10 opacity-15'
+					style={{
+						backgroundImage:
+							'linear-gradient(90deg, var(--color-cyan-300) 1px, transparent 1px), linear-gradient(0deg, var(--color-cyan-300) 1px, transparent 1px)',
+						backgroundSize: '26px 26px',
+						maskImage: 'radial-gradient(circle at top right, black, transparent 70%)'
+					}}
+				/>
 				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-cyan-300/80 to-transparent' />
 				<h2 className='text-2xl font-semibold text-white'>{stack.title}</h2>
 				<PillList items={stack.items} tone='accent' />
 			</div>
 
-			<div className='relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.04))] p-6 shadow-xl shadow-slate-950/30 backdrop-blur'>
-				<div aria-hidden className='absolute inset-0 -z-10'>
-					<div className='absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent)]' />
-					<div className='absolute -left-10 bottom-0 h-24 w-24 rounded-full bg-white/6 blur-3xl' />
-				</div>
-				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-white/50 to-transparent' />
+			<div className='rounded-[1.75rem] border border-sky-300/20 bg-slate-950/25 p-6 backdrop-blur'>
+				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-sky-300/70 to-transparent' />
 				<h2 className='text-2xl font-semibold text-white'>{tools.title}</h2>
 				<PillList items={tools.items} tone='muted' />
 			</div>
 
-			<div className='relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.04))] p-6 shadow-xl shadow-slate-950/30 backdrop-blur lg:col-span-2'>
-				<div aria-hidden className='absolute inset-0 -z-10'>
-					<div className='absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(34,211,238,0.12),transparent)]' />
-				</div>
-				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-cyan-300/80 to-transparent' />
+			<div className='app-panel relative isolate overflow-hidden p-6 lg:col-span-2'>
+				<div
+					aria-hidden
+					className='absolute inset-0 -z-10 opacity-5'
+					style={{ backgroundImage: 'repeating-linear-gradient(0deg, var(--color-cyan-300) 0, var(--color-cyan-300) 1px, transparent 1px, transparent 4px)' }}
+				/>
+				<div aria-hidden className='absolute inset-y-6 left-0 w-px bg-linear-to-b from-cyan-300/0 via-cyan-300/70 to-cyan-300/0' />
 				<h2 className='text-2xl font-semibold text-white'>{ai.title}</h2>
 				<p className='mt-3 text-base leading-7 text-stone-300'>{ai.description}</p>
 				<PillList items={aiTools} tone='accent' />
