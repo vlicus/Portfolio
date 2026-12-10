@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Code2, FileText, FolderKanban, Home, Languages, Menu, User, X } from 'lucide-react'
-import { Link, useRouterState } from '@tanstack/react-router'
+import { Code2, FileText, FolderKanban, Home, Languages, Menu, Moon, Sun, User, X } from 'lucide-react'
+import { Link, useLoaderData, useRouter, useRouterState } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import Render from '@/components/ui/render'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -35,7 +35,9 @@ export function SiteHeader() {
 		label: nav.items[item.labelKey],
 		icon: navIcons[item.labelKey]
 	}))
-	const { closeMenuLabel, languageLabel, /* logoAlt, */ mobileLabel, openMenuLabel, primaryLabel, sourceLabel } = nav
+	const { closeMenuLabel, languageLabel, /* logoAlt, */ mobileLabel, openMenuLabel, primaryLabel, sourceLabel, themeLabel } = nav
+	const { theme } = useLoaderData({ from: '__root__' })
+	const router = useRouter()
 	const [isOpen, setIsOpen] = useState(false)
 	const [isScrolled, setIsScrolled] = useState(false)
 	const [isHidden, setIsHidden] = useState(false)
@@ -59,6 +61,26 @@ export function SiteHeader() {
 	function handleLocaleChange(value: string) {
 		setLocale(normalizeLocale(value))
 	}
+
+	function toggleTheme() {
+		// Without a cookie the theme follows the browser, so that is what the first click flips
+		const isLight = theme ? theme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches
+
+		document.cookie = `theme=${isLight ? 'dark' : 'light'}; path=/; max-age=31536000; samesite=lax`
+		void router.invalidate()
+	}
+
+	const themeToggle = (
+		<Button
+			aria-label={themeLabel}
+			className='rounded-full cursor-pointer border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white'
+			onClick={toggleTheme}
+			size='icon'
+			variant='outline'>
+			<Sun className='hidden size-4 light:block' />
+			<Moon className='size-4 light:hidden' />
+		</Button>
+	)
 
 	function renderLocaleSelect(mode: 'desktop' | 'mobile') {
 		const isMobile = mode === 'mobile'
@@ -132,8 +154,7 @@ export function SiteHeader() {
 									className={cn(
 										'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200',
 										isActive && 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20',
-										!isActive &&
-											'border-transparent text-stone-200 hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-cyan-300/10 hover:text-white'
+										!isActive && 'border-transparent text-stone-200 hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-cyan-300/10 hover:text-white'
 									)}
 									search={localizedSearch}
 									to={itemBasePath}>
@@ -144,6 +165,7 @@ export function SiteHeader() {
 						})}
 
 						{renderLocaleSelect('desktop')}
+						{themeToggle}
 
 						<Button asChild size='sm' variant='outline' className='border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white'>
 							<a href={portfolioRepoUrl} rel='noopener noreferrer' target='_blank'>
@@ -153,67 +175,70 @@ export function SiteHeader() {
 						</Button>
 					</nav>
 
-					<button
-						aria-controls='mobile-navigation'
-						aria-expanded={isOpen}
-						aria-label={isOpen ? closeMenuLabel : openMenuLabel}
-						className='inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-stone-100 transition hover:bg-white/10 md:hidden'
-						onClick={() => setIsOpen(open => !open)}
-						type='button'>
-						<Render value={isOpen}>
-							<Render.If>
-								<X className='size-4' />
-							</Render.If>
-							<Render.Else>
-								<Menu className='size-4' />
-							</Render.Else>
-						</Render>
-					</button>
+					<div className='flex items-center gap-2 md:hidden'>
+						{themeToggle}
+						<button
+							aria-controls='mobile-navigation'
+							aria-expanded={isOpen}
+							aria-label={isOpen ? closeMenuLabel : openMenuLabel}
+							className='inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-stone-100 transition hover:bg-white/10'
+							onClick={() => setIsOpen(open => !open)}
+							type='button'>
+							<Render value={isOpen}>
+								<Render.If>
+									<X className='size-4' />
+								</Render.If>
+								<Render.Else>
+									<Menu className='size-4' />
+								</Render.Else>
+							</Render>
+						</button>
+					</div>
 				</div>
 
 				<Render value={isOpen}>
 					<Render.If>
-							<button aria-hidden className='fixed inset-0 z-[-1] bg-slate-950/20 md:hidden' onClick={() => setIsOpen(false)} tabIndex={-1} type='button' />
-							<nav
-								aria-label={mobileLabel}
-								id='mobile-navigation'
-								className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
-								<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
-								<div aria-hidden className='absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
-								{renderLocaleSelect('mobile')}
+						<button aria-hidden className='fixed inset-0 z-[-1] bg-slate-950/20 md:hidden' onClick={() => setIsOpen(false)} tabIndex={-1} type='button' />
+						<nav
+							aria-label={mobileLabel}
+							id='mobile-navigation'
+							className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
+							<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
+							<div aria-hidden className='absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
+							{renderLocaleSelect('mobile')}
 
-								{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
-									const isActive = basePath === itemBasePath
+							{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
+								const isActive = basePath === itemBasePath
 
-									return (
-										<Link
-											aria-current={isActive ? 'page' : undefined}
-											key={itemBasePath}
-											className={cn(
-												'relative inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition duration-200',
-												isActive && 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20',
-												!isActive &&
-													'border-white/10 bg-white/3 text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
-											)}
-											onClick={() => setIsOpen(false)}
-											search={localizedSearch}
-											to={itemBasePath}>
-											<Icon className='size-4' />
-											{label}
-										</Link>
-									)
-								})}
+								return (
+									<Link
+										aria-current={isActive ? 'page' : undefined}
+										key={itemBasePath}
+										className={cn(
+											'relative inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition duration-200',
+											isActive && 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20',
+											!isActive &&
+												'border-white/10 bg-white/3 text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+										)}
+										onClick={() => setIsOpen(false)}
+										search={localizedSearch}
+										to={itemBasePath}>
+										<Icon className='size-4' />
+										{label}
+									</Link>
+								)
+							})}
 
-								<a
-									className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
-									href={portfolioRepoUrl}
-									onClick={() => setIsOpen(false)}
-									rel='noopener noreferrer'
-									target='_blank'>
-									<Code2 className='size-4' />
-									{sourceLabel}
-								</a>
-							</nav>
+							<a
+								className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+								href={portfolioRepoUrl}
+								onClick={() => setIsOpen(false)}
+								rel='noopener noreferrer'
+								target='_blank'>
+								<Code2 className='size-4' />
+								{sourceLabel}
+							</a>
+						</nav>
 					</Render.If>
 				</Render>
 			</div>

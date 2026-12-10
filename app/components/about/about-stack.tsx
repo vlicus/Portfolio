@@ -19,7 +19,7 @@ function PillList(context: PillListProps) {
 					key={item}
 					className={cn(
 						tone === 'accent' && 'rounded-full pointer-events-none border border-cyan-300/15 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-50',
-						tone === 'muted' && 'rounded-full pointer-events-none border border-white/10 bg-black/20 px-4 py-2 text-sm text-stone-200'
+						tone === 'muted' && 'rounded-full pointer-events-none border border-white/10 bg-black/20 light:bg-black/5 px-4 py-2 text-sm text-stone-200'
 					)}>
 					{item}
 				</li>
@@ -69,7 +69,7 @@ export function AboutStack() {
 				<PillList items={aiTools} tone='accent' />
 				<ul className='mt-6 grid gap-3 sm:grid-cols-2'>
 					{ai.practices.map(practice => (
-						<li key={practice} className='rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-6 text-stone-200'>
+						<li key={practice} className='rounded-2xl border border-white/10 bg-black/20 light:bg-black/5 px-4 py-3 text-sm leading-6 text-stone-200'>
 							{practice}
 						</li>
 					))}
