@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import { useTranslations } from '@lib/messages'
-import { aiTools, coreStack, experienceStack, portfolioRepoUrl, toolStack } from '@lib/site'
+import { aiTools, coreStack, portfolioRepoUrl, toolStack } from '@lib/site'
 import { cn } from '@lib/utils'
 
 type PillListProps = {
@@ -54,7 +54,6 @@ export function AboutStack() {
 						</li>
 					))}
 				</ul>
-				<PillList items={experienceStack} tone='muted' />
 			</div>
 
 			<div className='app-panel relative isolate overflow-hidden p-6'>
