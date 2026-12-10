@@ -90,17 +90,17 @@ function NotFoundPageContent() {
 						{ to: '/', label: goHomeLabel },
 						{ to: '/about', label: about },
 						{ to: '/project', label: projects }
-					].map(link => (
+					].map(({ to, label }) => (
 						<Link
-							key={link.to}
+							key={to}
 							className={
-								link.to === '/'
+								to === '/'
 									? 'rounded-full bg-cyan-400 px-5 py-2 text-sm font-semibold text-stone-950 transition hover:bg-cyan-300'
 									: 'rounded-full border border-stone-700 px-5 py-2 text-sm font-semibold text-stone-100 transition hover:border-stone-500 hover:bg-stone-900'
 							}
 							search={localizedSearch}
-							to={link.to}>
-							{link.label}
+							to={to}>
+							{label}
 						</Link>
 					))}
 				</div>
