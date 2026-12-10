@@ -9,7 +9,6 @@ export function HomeHero() {
 	return (
 		<section className='relative isolate grid gap-10 py-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-center lg:gap-14 '>
 			<div aria-hidden className='absolute inset-0 -z-10'>
-				<div className='absolute inset-x-0 top-0 h-48 bg-[radial-gradient(circle_at_top,rgba(125,211,252,0.16),transparent_58%)]' />
 				<div className='absolute -left-20 -top-8 h-52 w-52 rounded-full bg-cyan-400/16 blur-3xl sm:h-72 sm:w-72' />
 				<div className='absolute -right-24 top-1/4 h-52 w-52 rounded-full bg-sky-500/14 blur-3xl sm:h-80 sm:w-80' />
 				<div className='absolute -bottom-20 left-1/4 h-40 w-40 rounded-full bg-cyan-200/8 blur-3xl sm:h-64 sm:w-64' />
