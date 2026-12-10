@@ -11,7 +11,7 @@ export const SITE_HEADER_HIDE_OFFSET_PX = 80
 export const SITE_NAV_ITEMS = [
 	{ labelKey: 'home', basePath: '/' },
 	{ labelKey: 'about', basePath: '/about' },
-	{ labelKey: 'projects', basePath: '/project' }
+	{ labelKey: 'projects', basePath: '/projects' }
 	// shortcut: resume page hidden from the navigation for now (the header offers the CV download instead); the /resume route still answers. Uncomment to bring the link back
 	// { labelKey: 'resume', basePath: '/resume' }
 ] as const

@@ -16,7 +16,7 @@ const locales = ['en', 'ca', 'es']
 const routePageKeys = {
 	'/': 'home',
 	'/about': 'about',
-	'/project': 'projects',
+	'/projects': 'projects',
 	'/resume': 'resume'
 }
 
@@ -38,3 +38,10 @@ for (const locale of locales) {
 		})
 	}
 }
+
+test('/project redirects to /projects and keeps the language', async () => {
+	const response = await fetch(`${origin}/project?lang=es`, { redirect: 'manual', signal: AbortSignal.timeout(10_000) })
+
+	assert.equal(response.status, 301)
+	assert.equal(new URL(response.headers.get('location'), origin).href, `${origin}/projects?lang=es`)
+})

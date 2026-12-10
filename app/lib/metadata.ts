@@ -21,7 +21,7 @@ export function getPageMetadata(locale: Locale) {
 
 const pageKeyByPath: Partial<Record<string, PageKey>> = {
 	'/about': 'about',
-	'/project': 'projects',
+	'/projects': 'projects',
 	'/resume': 'resume'
 }
 
