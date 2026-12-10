@@ -52,7 +52,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 					<AppBackground />
 					<SiteHeader />
 					{children}
-					<div className='mx-auto w-full max-w-6xl px-6 pb-28 sm:px-10 md:pb-20'>
+					<div className='mx-auto w-full max-w-6xl px-6 pb-28 sm:px-10 lg:pb-20'>
 						<SiteFooter />
 					</div>
 				</div>

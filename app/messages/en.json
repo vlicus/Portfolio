@@ -41,8 +41,7 @@
 		"sourceLabel": "Source",
 		"languageLabel": "Language",
 		"themeLabel": "Toggle theme",
-		"openMenuLabel": "Open navigation menu",
-		"closeMenuLabel": "Close navigation menu"
+		"resumeLabel": "Download CV"
 	},
 	"footer": {
 		"credit": "Designed and developed by Samuel Cobas",
