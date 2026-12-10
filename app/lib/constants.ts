@@ -72,6 +72,26 @@ export const APP_BACKGROUND_GLOWS = [
 		delay: '0.8s',
 		duration: '22s',
 		className: 'hidden md:block'
+	},
+	{
+		key: 'lower-cyan',
+		left: '6%',
+		top: '120%',
+		size: '26rem',
+		background: 'rgba(34, 211, 238, 0.1)',
+		delay: '1.2s',
+		duration: '26s',
+		className: ''
+	},
+	{
+		key: 'lower-sky',
+		left: 'auto',
+		top: '180%',
+		size: '28rem',
+		background: 'rgba(56, 189, 248, 0.1)',
+		delay: '0.4s',
+		duration: '30s',
+		className: '-right-32'
 	}
 ] as const
 
