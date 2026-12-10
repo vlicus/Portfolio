@@ -89,9 +89,9 @@
 			"period": "Sep 2025 – Present · Hybrid, Spain",
 			"description": "A B2B SaaS platform that hotel groups use to communicate with their guests: email campaigns, Wi-Fi welcome pages and forms",
 			"highlights": [
-				"Built the first version of the block-based email campaign editor, with templates, scheduled sending, audience segmentation and test emails. A single client sends its campaigns to hundreds of thousands of recipients",
-				"Rebuilt the settings area (profile, organisation, properties, brand assets and senders) and translated it into three languages",
-				"Worked on the visual builders for guest welcome pages and multi-step forms, including the branching flow editor",
+				"Built the first version of the block-based email campaign editor with dnd-kit, TipTap and TanStack Form, including templates, scheduled sending, audience segmentation and test emails. A single client sends its campaigns to hundreds of thousands of recipients",
+				"Rebuilt the settings area (profile, organisation, properties, brand assets and senders) and translated it into three languages with next-intl",
+				"Worked on the visual builders for guest welcome pages and multi-step forms, including the branching flow editor built with React Flow",
 				"I work directly with client teams: I implement their requests and fix the issues they report in production"
 			]
 		},

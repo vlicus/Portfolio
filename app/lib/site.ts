@@ -16,7 +16,6 @@ export const aiTools = ['Claude', 'GitHub Copilot', 'Gemini'] as const
 // Tool names are the same in every language, so they live here and not in the message catalogs
 export const coreStack = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'TanStack', 'Tailwind CSS', 'Node.js', 'SQL', 'MongoDB'] as const
 export const toolStack = ['Git', 'GitHub', 'Vitest', 'Playwright', 'Postman', 'Swagger / OpenAPI', 'Figma', 'shadcn/ui', 'Zod', 'Vite'] as const
-export const experienceStack = ['Next.js 16', 'React 19', 'TypeScript', 'TanStack Form', 'dnd-kit', 'TipTap', 'React Flow', 'Zod', 'next-intl'] as const
 
 export const socialLinks: SocialLink[] = [
 	{ label: 'GitHub', href: 'https://github.com/vlicus', icon: Code2 },
