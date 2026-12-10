@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import '../styles/global.css'
+import '@/styles/global.css'
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 
 import { AppBackground } from '@/components/app-background'

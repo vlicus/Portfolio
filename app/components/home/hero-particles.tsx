@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { HOME_HERO_PARTICLES, HOME_HERO_PARTICLE_STREAKS } from '../../lib/constants'
+import { HOME_HERO_PARTICLES, HOME_HERO_PARTICLE_STREAKS } from '@/lib/constants'
 
 type HeroMotionStyle = CSSProperties & {
 	'--hero-delay': string
@@ -34,17 +34,17 @@ const particleStreaks: ReadonlyArray<{
 export function HeroParticles() {
 	return (
 		<div className='absolute inset-0 overflow-hidden'>
-			{particleItems.map(particle => (
-				<div key={particle.key} className='hero-particle-drift absolute hidden rounded-full sm:block' style={particle.style}>
+			{particleItems.map(({ key, style, glowStyle }) => (
+				<div key={key} className='hero-particle-drift absolute hidden rounded-full sm:block' style={style}>
 					<span
 						className='hero-particle-glow block rounded-full border border-cyan-200/30 bg-cyan-200/20 shadow-[0_0_18px_rgba(103,232,249,0.25)]'
-						style={particle.glowStyle}
+						style={glowStyle}
 					/>
 					<span className='absolute left-1/2 top-1/2 h-10 w-px -translate-x-1/2 -translate-y-1/2 bg-linear-to-b from-cyan-200/0 via-cyan-200/20 to-cyan-200/0' />
 				</div>
 			))}
-			{particleStreaks.map(streak => (
-				<div key={streak.className} className={streak.className} style={streak.style} />
+			{particleStreaks.map(({ className, style }) => (
+				<div key={className} className={className} style={style} />
 			))}
 		</div>
 	)
