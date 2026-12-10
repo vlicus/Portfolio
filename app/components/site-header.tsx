@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cvImage } from '@lib/assets'
 import { SITE_HEADER_HIDE_OFFSET_PX, SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@lib/constants'
 import { useI18n } from '@lib/i18n'
-import { normalizeLocale } from '@lib/locale'
+import { localeSearch, normalizeLocale } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
 import { name, portfolioRepoUrl, resumeUrl } from '@lib/site'
 import { cn } from '@lib/utils'
@@ -29,7 +29,7 @@ export function SiteHeader() {
 		})
 	})
 	const basePath = pathname
-	const localizedSearch = { lang: locale }
+	const localizedSearch = localeSearch(locale)
 	const { common, nav } = messages
 	const navigationItems = SITE_NAV_ITEMS.map(item => ({
 		...item,

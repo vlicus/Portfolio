@@ -6,7 +6,7 @@ import { AppBackground } from '@components/app-background'
 import { SiteFooter } from '@components/site-footer'
 import { SiteHeader } from '@components/site-header'
 import { I18nProvider, useI18n } from '@lib/i18n'
-import { defaultLocale, validateRootSearch } from '@lib/locale'
+import { defaultLocale, localeSearch, validateRootSearch } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
 import { createRootHead } from '@lib/metadata'
 import { getTheme } from '@lib/theme'
@@ -74,7 +74,7 @@ function NotFoundPageContent() {
 	const { locale } = useI18n()
 	const messages = useTranslations()
 	const { nav, notFound } = messages
-	const localizedSearch = { lang: locale }
+	const localizedSearch = localeSearch(locale)
 	const { eyebrow, title, description, goHomeLabel } = notFound
 	const { about, projects } = nav.items
 	return (

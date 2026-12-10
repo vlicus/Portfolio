@@ -33,6 +33,11 @@ export function normalizeLocale(value?: string | null): Locale {
 	return value
 }
 
+// The default locale needs no param, so its URLs stay clean (/about, not /about?lang=en)
+export function localeSearch(locale: Locale): RootSearch {
+	return { lang: locale === defaultLocale ? undefined : locale }
+}
+
 export function getLocaleFromSearch(search: string | URLSearchParams): Locale {
 	const searchParams = typeof search === 'string' ? new URLSearchParams(search) : search
 
@@ -43,7 +48,8 @@ export function localizePath(pathname: string, locale: Locale, search?: string |
 	const normalizedPath = pathname || '/'
 	const searchParams = typeof search === 'string' ? new URLSearchParams(search) : new URLSearchParams(search)
 
-	searchParams.set('lang', locale)
+	searchParams.delete('lang')
+	if (locale !== defaultLocale) searchParams.set('lang', locale)
 
 	const query = searchParams.toString()
 
