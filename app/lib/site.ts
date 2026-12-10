@@ -14,8 +14,37 @@ export const siteUrl = 'https://samuel-cobas-portfolio.vercel.app'
 export const contactEmail = 'samu.cobas.ort@gmail.com'
 export const aiTools = ['Claude', 'GitHub Copilot', 'Gemini'] as const
 // Tool names are the same in every language, so they live here and not in the message catalogs
-export const coreStack = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'TanStack', 'Tailwind CSS', 'Node.js', 'SQL', 'MongoDB'] as const
-export const toolStack = ['Git', 'GitHub', 'Vitest', 'Playwright', 'Postman', 'Swagger / OpenAPI', 'Figma', 'shadcn/ui', 'Zod', 'Vite'] as const
+export const coreStack = [
+	'TypeScript',
+	'JavaScript',
+	'HTML',
+	'CSS',
+	'React',
+	'Next.js',
+	'TanStack',
+	'Tailwind CSS',
+	'Node.js',
+	'Express',
+	'REST APIs',
+	'MySQL',
+	'MongoDB'
+] as const
+export const toolStack = [
+	'Git',
+	'GitHub',
+	'Conventional Commits',
+	'Vitest',
+	'Testing Library',
+	'Playwright',
+	'ESLint',
+	'Postman',
+	'Swagger / OpenAPI',
+	'Figma',
+	'shadcn/ui',
+	'Radix UI',
+	'Zod',
+	'Vite'
+] as const
 
 export const socialLinks: SocialLink[] = [
 	{ label: 'GitHub', href: 'https://github.com/vlicus', icon: Code2 },
