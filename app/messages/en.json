@@ -149,6 +149,7 @@
 			"liveDemoAriaSuffix": "live demo (opens in a new tab)"
 		},
 		"descriptions": {
+			"portfolio": "This site: a server-rendered portfolio built with TanStack Start, React 19 and Tailwind CSS, with three languages, light and dark themes, and smoke tests for every route and locale",
 			"pokefinder": "A JavaScript web app that loads Pokemon data from the PokeAPI, supports fast search, and surfaces detailed profiles with stats and imagery",
 			"lsbuVrTour": "A browser-based campus experience built with A-Frame and WebXR, designed to let users explore university spaces through immersive 360 scenes",
 			"secureRent": "A full-stack rental platform connecting property owners and tenants through authentication, listing management, trust signals, and admin workflows"

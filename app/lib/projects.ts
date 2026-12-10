@@ -1,7 +1,8 @@
-import { alquilerSeguroImage, pokeFinderImage, vrTourImage } from '@lib/assets'
+import { alquilerSeguroImage, pokeFinderImage, portfolioImage, vrTourImage } from '@lib/assets'
+import { portfolioRepoUrl, siteUrl } from '@lib/site'
 
 export type ProjectDefinition = {
-	id: 'pokefinder' | 'lsbuVrTour' | 'secureRent'
+	id: 'portfolio' | 'pokefinder' | 'lsbuVrTour' | 'secureRent'
 	title: string
 	image: string
 	github: string
@@ -17,6 +18,13 @@ export type ProjectItem = {
 }
 
 export const projectDefinitions: ProjectDefinition[] = [
+	{
+		id: 'portfolio',
+		title: 'Portfolio',
+		image: portfolioImage,
+		github: portfolioRepoUrl,
+		demo: siteUrl
+	},
 	{
 		id: 'pokefinder',
 		title: 'Pokefinder',
