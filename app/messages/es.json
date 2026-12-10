@@ -75,6 +75,7 @@
 	"about": {
 		"eyebrow": "Sobre mí",
 		"title": "Qué aporto más allá de la interfaz",
+		"paragraphTitles": ["Mi foco", "Experiencia", "Cómo trabajo", "Colaboración"],
 		"paragraphs": [
 			"El desarrollo frontend es mi foco principal, con React y TypeScript en el centro. También trabajo con integraciones de APIs, Postman y conocimientos básicos de SQL y MongoDB cuando una funcionalidad cruza los límites del frontend",
 			"Con experiencia profesional inicial, participo en desarrollo, mejora de UX, testing, documentación y soporte, manteniendo presentes el producto y las personas usuarias",
