@@ -1,9 +1,15 @@
-// Calls the built server directly (no port, no child process) and checks every route's status, title and description in every locale.
+// Starts the built Nitro server in this process and checks every route's status, title and description in every locale.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 
-import server from '../dist/server/server.js'
+const origin = 'http://localhost:4317'
+
+// The Node build listens as soon as it is imported; it reads the port from the environment
+process.env.PORT = new URL(origin).port
+await import('../.output/server/index.mjs')
+// Nothing else closes the server, so the run would never end
+after(() => setImmediate(() => process.exit()))
 
 const locales = ['en', 'ca', 'es']
 
@@ -23,7 +29,7 @@ for (const locale of locales) {
 		const title = page.title === metadata.siteTitle ? page.title : `${page.title} | ${metadata.siteTitle}`
 
 		test(`${route}${query}`, async () => {
-			const response = await server.fetch(new Request(`http://localhost${route}${query}`))
+			const response = await fetch(`${origin}${route}${query}`, { signal: AbortSignal.timeout(10_000) })
 			const html = await response.text()
 
 			assert.equal(response.status, 200)
