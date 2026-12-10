@@ -1,6 +1,8 @@
 import { localizePath, type Locale } from '@lib/locale'
+import { getFaviconHref } from '@lib/brand'
 import { getMessages } from '@lib/messages'
 import { name, siteUrl } from '@lib/site'
+import type { Theme } from '@lib/theme'
 
 export type PageKey = 'home' | 'about' | 'projects' | 'resume'
 
@@ -29,7 +31,7 @@ export function getPageMetadataByPath(locale: Locale, path: string) {
 	return meta[key]
 }
 
-export function createRootHead(locale: Locale) {
+export function createRootHead(locale: Locale, theme?: Theme) {
 	const rootMeta = getRootMetadata(locale)
 
 	return {
@@ -48,8 +50,9 @@ export function createRootHead(locale: Locale) {
 			{ name: 'twitter:image', content: rootMeta.ogImageUrl }
 		],
 		links: [
-			{ rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
-			{ rel: 'icon', href: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+			// Browsers that support SVG icons take the themed one; Safari falls back to the .ico
+			{ rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+			{ rel: 'icon', href: getFaviconHref(theme), type: 'image/svg+xml' },
 			{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 			{ rel: 'manifest', href: '/manifest.json' }
 		]

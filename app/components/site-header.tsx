@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Code2, Download, FileText, FolderKanban, Home, Languages, Moon, Sun, User } from 'lucide-react'
 import { Link, useLoaderData, useRouter, useRouterState } from '@tanstack/react-router'
+import { BrandMark } from '@components/brand-mark'
 import { Button } from '@components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
@@ -133,9 +134,10 @@ export function SiteHeader() {
 							)}
 						/>
 						<div className='flex items-center justify-between gap-4 lg:gap-6'>
-							<div className='flex min-w-0 items-baseline gap-2'>
-								<Link className='truncate text-base font-semibold tracking-tight text-white' search={localizedSearch} to='/'>
-									{name}
+							<div className='flex min-w-0 items-center gap-2'>
+								<Link className='flex min-w-0 items-center gap-2.5 text-base font-semibold tracking-tight text-white' search={localizedSearch} to='/'>
+									<BrandMark className='h-5 w-auto shrink-0 text-cyan-300' />
+									<span className='truncate'>{name}</span>
 								</Link>
 								{/* Outside the link: it is a label, not something to click */}
 								<span aria-hidden className='hidden cursor-default text-cyan-300/70 sm:inline'>
