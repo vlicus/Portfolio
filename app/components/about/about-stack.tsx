@@ -50,13 +50,11 @@ export function AboutStack() {
 						maskImage: 'radial-gradient(circle at top right, black, transparent 70%)'
 					}}
 				/>
-				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-cyan-300/80 to-transparent' />
 				<h2 className='text-2xl font-semibold text-white'>{stack.title}</h2>
 				<PillList items={stack.items} tone='accent' />
 			</div>
 
 			<div className='rounded-[1.75rem] border border-sky-300/20 bg-slate-950/25 p-6 backdrop-blur'>
-				<div aria-hidden className='mb-5 h-px w-16 bg-linear-to-r from-sky-300/70 to-transparent' />
 				<h2 className='text-2xl font-semibold text-white'>{tools.title}</h2>
 				<PillList items={tools.items} tone='muted' />
 			</div>
