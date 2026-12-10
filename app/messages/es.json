@@ -77,29 +77,29 @@
 		"title": "Qué aporto más allá de la interfaz",
 		"paragraphTitles": ["Mi foco", "Experiencia", "Cómo trabajo", "Colaboración"],
 		"paragraphs": [
-			"El desarrollo frontend es mi foco principal, con React y TypeScript en el centro. También trabajo con integraciones de APIs, Postman y conocimientos básicos de SQL y MongoDB cuando una funcionalidad cruza los límites del frontend",
-			"Con experiencia profesional inicial, participo en desarrollo, mejora de UX, testing, documentación y soporte, manteniendo presentes el producto y las personas usuarias",
+			"El desarrollo frontend es mi foco principal, con React y TypeScript en el centro. También trabajo con integraciones de APIs, Postman, SQL y MongoDB cuando una funcionalidad cruza los límites del frontend",
+			"Trabajo como desarrollador frontend en un producto SaaS B2B para el sector hotelero, participando en desarrollo, mejora de UX, testing, documentación y soporte a clientes, manteniendo presentes el producto y las personas usuarias",
 			"Organizo el trabajo, reviso diseños y flujos de usuario, resuelvo dudas, planteo un enfoque, implemento la funcionalidad y pruebo el resultado con Vitest y Playwright. También trabajo con Git mediante ramas atómicas y enfocadas",
 			"Colaboro con diseño en mejoras de UX, con producto para definir el flujo más claro y con QA mediante pruebas directas en la aplicación. Cuando una funcionalidad no está clara, la reviso primero con diseño, después con el liderazgo técnico y finalmente con producto"
 		],
 		"illustrationAlt": "Ilustración para la sección sobre mí",
+		"experience": {
+			"eyebrow": "Experiencia",
+			"title": "Desarrollador Frontend · Wipass",
+			"period": "Sept. 2025 – actualidad · Híbrido, España",
+			"description": "Una plataforma SaaS B2B que los grupos hoteleros usan para comunicarse con sus huéspedes: campañas de email, páginas de bienvenida del Wi-Fi y formularios",
+			"highlights": [
+				"Construí la primera versión del editor de campañas de email por bloques, con plantillas, envío programado, segmentación de audiencias y emails de prueba. Un solo cliente envía sus campañas a cientos de miles de destinatarios",
+				"Rehíce el área de ajustes (perfil, organización, propiedades, recursos de marca y remitentes) y la traduje a tres idiomas",
+				"Trabajé en los constructores visuales de páginas de bienvenida y de formularios de varios pasos, incluido el editor de flujos con ramificaciones",
+				"Trabajo directamente con los equipos de los clientes: implemento sus peticiones y corrijo las incidencias que detectan en producción"
+			]
+		},
 		"stack": {
-			"title": "Stack principal",
-			"items": ["JavaScript", "TypeScript", "React", "Nextjs", "Nodejs", "SQL", "MongoDB", "Testing de APIs"]
+			"title": "Stack principal"
 		},
 		"tools": {
-			"title": "Herramientas y flujo de QA",
-			"items": [
-				"GitHub",
-				"Vitest",
-				"Playwright",
-				"Postman",
-				"Swagger / OpenAPI",
-				"Figma",
-				"MySQL Workbench",
-				"Conceptos básicos de Docker",
-				"Ramas atómicas con Git"
-			]
+			"title": "Herramientas y flujo de QA"
 		},
 		"ai": {
 			"title": "Cómo trabajo con IA",

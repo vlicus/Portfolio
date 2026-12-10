@@ -67,7 +67,9 @@
 		"about": {
 			"eyebrow": "At a glance",
 			"title": "Frontend development with product thinking and a focus on reliable delivery",
-			"paragraphs": ["I build clear, maintainable interfaces with React and TypeScript while keeping user needs, quality, and the wider product flow in view"]
+			"paragraphs": [
+				"I build clear, maintainable interfaces with React and TypeScript while keeping user needs, quality, and the wider product flow in view"
+			]
 		}
 	},
 	"about": {
@@ -75,19 +77,29 @@
 		"title": "What I bring beyond the interface",
 		"paragraphTitles": ["Core focus", "Experience", "How I work", "Collaboration"],
 		"paragraphs": [
-			"Frontend development is my core focus, with React and TypeScript at the center. I also work with API integrations, Postman, and foundational SQL and MongoDB knowledge when a feature crosses the frontend boundary",
-			"With early-career professional experience, I contribute across implementation, UX refinement, testing, documentation, and support while keeping the product and its users in view",
+			"Frontend development is my core focus, with React and TypeScript at the center. I also work with API integrations, Postman, SQL and MongoDB when a feature crosses the frontend boundary",
+			"I work as a frontend developer on a B2B SaaS product for the hospitality sector, contributing across implementation, UX refinement, testing, documentation, and client support while keeping the product and its users in view",
 			"I organize the work, review designs and user flows, clarify open questions, propose an approach, implement the feature, and test the result with Vitest and Playwright. I also work with Git through focused atomic branches",
 			"I collaborate with design on UX improvements, with product on the clearest user flow, and with QA through direct application testing. When a feature is unclear, I review it with design first, then technical leadership and product"
 		],
 		"illustrationAlt": "Illustration for the about section",
+		"experience": {
+			"eyebrow": "Experience",
+			"title": "Frontend Developer · Wipass",
+			"period": "Sep 2025 – Present · Hybrid, Spain",
+			"description": "A B2B SaaS platform that hotel groups use to communicate with their guests: email campaigns, Wi-Fi welcome pages and forms",
+			"highlights": [
+				"Built the first version of the block-based email campaign editor, with templates, scheduled sending, audience segmentation and test emails. A single client sends its campaigns to hundreds of thousands of recipients",
+				"Rebuilt the settings area (profile, organisation, properties, brand assets and senders) and translated it into three languages",
+				"Worked on the visual builders for guest welcome pages and multi-step forms, including the branching flow editor",
+				"I work directly with client teams: I implement their requests and fix the issues they report in production"
+			]
+		},
 		"stack": {
-			"title": "Core stack",
-			"items": ["JavaScript", "TypeScript", "React", "Nextjs", "Nodejs", "SQL", "MongoDB", "API testing"]
+			"title": "Core stack"
 		},
 		"tools": {
-			"title": "Tools and QA workflow",
-			"items": ["GitHub", "Vitest", "Playwright", "Postman", "Swagger / OpenAPI", "Figma", "MySQL Workbench", "Docker basics", "Git atomic branches"]
+			"title": "Tools and QA workflow"
 		},
 		"ai": {
 			"title": "How I work with AI",
