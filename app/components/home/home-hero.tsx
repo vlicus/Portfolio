@@ -7,7 +7,7 @@ import { useTranslations } from '@lib/messages'
 export function HomeHero() {
 	const { hero } = useTranslations().home
 	return (
-		<section className='relative isolate grid gap-10 py-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-center lg:gap-14 '>
+		<section className='relative isolate grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-start lg:gap-14'>
 			<div aria-hidden className='absolute inset-0 -z-10'>
 				<div className='absolute -left-20 -top-8 h-52 w-52 rounded-full bg-cyan-400/16 blur-3xl sm:h-72 sm:w-72' />
 				<div className='absolute -right-24 top-1/4 h-52 w-52 rounded-full bg-sky-500/14 blur-3xl sm:h-80 sm:w-80' />
@@ -23,7 +23,7 @@ export function HomeHero() {
 				<div className='absolute  pointer-events-none' />
 			</div>
 
-			<div className='space-y-6 sm:space-y-8 ml-2'>
+			<div className='space-y-6 sm:space-y-8'>
 				<div className='space-y-4'>
 					<p className='text-sm font-medium uppercase  tracking-[0.3em] text-cyan-300'>{hero.eyebrow}</p>
 					<h1 className='max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-5xl'>{hero.title}</h1>
@@ -55,7 +55,7 @@ export function HomeHero() {
 				</div> */}
 			</div>
 
-			<div className='relative mx-auto mt-4 w-full max-w-md gap-4'>
+			<div className='relative mx-auto w-full max-w-md gap-4 lg:-mt-6'>
 				<div className='absolute inset-0 -z-10 scale-95 rounded-full bg-cyan-400/12 blur-3xl' />
 				{/* Watermark: kept inside the column on phones, where anything wider is clipped by the viewport */}
 				<div aria-hidden className='absolute inset-0 -z-10 text-cyan-300/10 sm:-inset-x-16 sm:-inset-y-10'>
