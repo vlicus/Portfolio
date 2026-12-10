@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react'
-import { HeroParticles } from './hero-particles'
-import { homeIllustration } from '@/lib/assets'
-import { HOME_HERO_TRAITS, HOME_HERO_TYPING } from '../../lib/constants'
+import { useEffect, useState, type PointerEvent } from 'react'
+import { HeroParticles } from '@/components/home/hero-particles'
+import { avatarImage } from '@/lib/assets'
+import { HOME_HERO_TRAITS, HOME_HERO_TYPING } from '@/lib/constants'
 import { useTranslations } from '@/lib/messages'
 
 export function HomeHero() {
-	const { homeHero } = useTranslations().site
-
+	const { homeHero, homeAbout } = useTranslations().site
 	return (
 		<section className='relative isolate grid gap-10 py-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-center lg:gap-14 '>
 			<div aria-hidden className='absolute inset-0 -z-10'>
@@ -22,7 +21,7 @@ export function HomeHero() {
 						maskImage: 'radial-gradient(circle at center, black, transparent 84%)'
 					}}
 				/>
-				<div className='absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.05),transparent_28%,transparent_72%,rgba(255,255,255,0.03))] pointer-events-none' />
+				<div className='absolute  pointer-events-none' />
 				<HeroParticles />
 			</div>
 
@@ -64,15 +63,67 @@ export function HomeHero() {
 				<div className='absolute -left-3 top-8 hidden h-px w-16 bg-linear-to-r from-cyan-300/0 via-cyan-300/70 to-cyan-300/0 lg:block' />
 				<div className='absolute -right-3 bottom-12 hidden h-px w-20 bg-linear-to-r from-cyan-300/0 via-cyan-300/60 to-cyan-300/0 lg:block' />
 				<div className='rounded-4xl p-4 sm:p-6'>
-					<div className='mb-4 mx-8 pointer-events-none flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-stone-400'>
-						<span>Frontend Craft</span>
-						<span className='text-cyan-300'>Selected Focus</span>
+					<div
+						className='group relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[1.75rem] border border-cyan-300/20 shadow-xl shadow-slate-950/30 transition duration-300 hover:cursor-none hover:border-cyan-300/50'
+						onPointerMove={handlePortraitPointerMove}>
+						<img
+							alt={homeAbout.portraitAlt}
+							className='size-full object-cover transition duration-300 group-hover:contrast-125 group-hover:saturate-50'
+							src={avatarImage}
+						/>
+						<div
+							aria-hidden
+							className='absolute inset-0 bg-cover bg-center opacity-0 mix-blend-screen filter-[sepia(1)_saturate(6)_hue-rotate(140deg)] motion-safe:group-hover:opacity-70 group-hover:portrait-glitch-a'
+							style={{ backgroundImage: `url(${avatarImage})` }}
+						/>
+						<div
+							aria-hidden
+							className='absolute inset-0 bg-cover bg-center opacity-0 mix-blend-screen filter-[sepia(1)_saturate(6)_hue-rotate(280deg)] motion-safe:group-hover:opacity-60 group-hover:portrait-glitch-b'
+							style={{ backgroundImage: `url(${avatarImage})` }}
+						/>
+						<div aria-hidden className='absolute inset-0 bg-cyan-400/15 opacity-0 mix-blend-overlay transition duration-300 group-hover:opacity-100' />
+						<div
+							aria-hidden
+							className='absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(2,6,23,0.45)_0,rgba(2,6,23,0.45)_1px,transparent_1px,transparent_3px)] opacity-0 transition duration-300 group-hover:opacity-100'
+						/>
+						<div
+							aria-hidden
+							className='absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-cyan-300/0 via-cyan-300/25 to-cyan-300/0 opacity-0 motion-safe:group-hover:opacity-100 group-hover:portrait-glitch-sweep'
+						/>
+						<div
+							aria-hidden
+							className='absolute left-3 top-3 size-6 rounded-tl-lg border-l-2 border-t-2 border-cyan-300 opacity-0 transition duration-300 group-hover:opacity-100'
+						/>
+						<div
+							aria-hidden
+							className='absolute bottom-3 right-3 size-6 rounded-br-lg border-b-2 border-r-2 border-cyan-300 opacity-0 transition duration-300 group-hover:opacity-100'
+						/>
+						<div
+							aria-hidden
+							className='pointer-events-none absolute left-0 top-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100'
+							style={{ transform: 'translate(var(--pointer-x, 0), var(--pointer-y, 0))' }}>
+							<div className='relative size-16 -translate-1/2'>
+								<div className='absolute inset-0 rounded-full border border-dashed border-cyan-300/70 motion-safe:animate-[spin_8s_linear_infinite]' />
+								<div className='absolute inset-3 rounded-full border border-cyan-200 shadow-[0_0_18px_rgba(103,232,249,0.55)]' />
+								<div className='absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-linear-to-b from-cyan-200/0 via-cyan-200/70 to-cyan-200/0' />
+								<div className='absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-linear-to-r from-cyan-200/0 via-cyan-200/70 to-cyan-200/0' />
+								<div className='absolute left-1/2 top-1/2 size-1 -translate-1/2 rounded-full bg-cyan-100' />
+							</div>
+						</div>
 					</div>
-					<img alt={homeHero.illustrationAlt} className='mx-auto w-full max-w-sm' src={homeIllustration} />
 				</div>
 			</div>
 		</section>
 	)
+}
+
+// Writes the pointer position straight to CSS variables so the reticle follows it without re-rendering.
+function handlePortraitPointerMove(event: PointerEvent<HTMLDivElement>) {
+	const target = event.currentTarget
+	const bounds = target.getBoundingClientRect()
+
+	target.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
+	target.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
 }
 
 function useTypedRole(roles: readonly string[]) {
