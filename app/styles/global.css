@@ -84,7 +84,88 @@
 	animation: ambient-pulse 14s ease-in-out infinite;
 }
 
+/* Motion is opt-in: with reduced motion the hover keeps only the static tint and scanlines. */
+@utility portrait-glitch-a {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: portrait-glitch-a 2.4s steps(1) infinite;
+	}
+}
+
+@utility portrait-glitch-b {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: portrait-glitch-b 3.1s steps(1) infinite;
+	}
+}
+
+@utility portrait-glitch-sweep {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: portrait-glitch-sweep 2.2s linear infinite;
+	}
+}
+
 @layer utilities {
+	/* Slices change about twice a second, under the three-flashes-per-second limit. */
+	@keyframes portrait-glitch-a {
+		0%,
+		100% {
+			clip-path: inset(8% 0 78% 0);
+			translate: -6px 0;
+		}
+
+		20% {
+			clip-path: inset(42% 0 40% 0);
+			translate: 5px 0;
+		}
+
+		40% {
+			clip-path: inset(70% 0 12% 0);
+			translate: -4px 0;
+		}
+
+		60% {
+			clip-path: inset(24% 0 62% 0);
+			translate: 6px 0;
+		}
+
+		80% {
+			clip-path: inset(56% 0 30% 0);
+			translate: -5px 0;
+		}
+	}
+
+	@keyframes portrait-glitch-b {
+		0%,
+		100% {
+			clip-path: inset(62% 0 22% 0);
+			translate: 5px 0;
+		}
+
+		25% {
+			clip-path: inset(16% 0 70% 0);
+			translate: -6px 0;
+		}
+
+		50% {
+			clip-path: inset(82% 0 6% 0);
+			translate: 4px 0;
+		}
+
+		75% {
+			clip-path: inset(34% 0 52% 0);
+			translate: -5px 0;
+		}
+	}
+
+	@keyframes portrait-glitch-sweep {
+		from {
+			translate: 0 -100%;
+		}
+
+		to {
+			translate: 0 400%;
+		}
+	}
+
 	@keyframes hero-drift {
 		0%,
 		100% {
