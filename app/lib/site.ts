@@ -8,6 +8,8 @@ export type SocialLink = {
 
 export const name = 'Samuel Cobas'
 export const portfolioRepoUrl = 'https://github.com/vlicus/Portfolio'
+// The CV lives outside the repo: replace cv.pdf in the `cv` release to update it, no deploy needed
+export const resumeUrl = `${portfolioRepoUrl}/releases/download/cv/cv.pdf`
 export const siteUrl = 'https://samuel-cobas-portfolio.vercel.app'
 export const contactEmail = 'samu.cobas.ort@gmail.com'
 export const aiTools = ['Claude', 'GitHub Copilot', 'Gemini'] as const
