@@ -134,14 +134,17 @@ export function SiteHeader() {
 							)}
 						/>
 						<div className='flex items-center justify-between gap-4 lg:gap-6'>
-							<Link className='group flex min-w-0 items-baseline gap-2' search={localizedSearch} to='/'>
+							<div className='flex min-w-0 items-baseline gap-2'>
 								{/* <img alt={logoAlt} className='h-9 w-9 rounded-full border border-white/10 bg-white/5 object-contain p-1 sm:h-10 sm:w-10' src={logoImage} /> */}
-								<span className='truncate text-base font-semibold tracking-tight text-white'>{name}</span>
-								<span aria-hidden className='hidden text-cyan-300/70 sm:inline'>
+								<Link className='truncate text-base font-semibold tracking-tight text-white' search={localizedSearch} to='/'>
+									{name}
+								</Link>
+								{/* Outside the link: it is a label, not something to click */}
+								<span aria-hidden className='hidden cursor-default text-cyan-300/70 sm:inline'>
 									/
 								</span>
-								<span className='hidden font-mono text-xs lowercase text-stone-400 transition group-hover:text-cyan-200 sm:inline'>{common.siteLabel}</span>
-							</Link>
+								<span className='hidden font-mono text-xs cursor-default lowercase text-stone-400 sm:inline'>{common.siteLabel}</span>
+							</div>
 
 							<nav aria-label={primaryLabel} className='hidden items-center gap-2 lg:flex'>
 								{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
