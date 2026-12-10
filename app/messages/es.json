@@ -1,83 +1,77 @@
 {
 	"metadata": {
 		"siteTitle": "Samuel Cobas Portfolio",
-		"siteDescription": "Portfolio de desarrollo frontend orientado a producto con proyectos seleccionados, contexto profesional y CV",
 		"siteKeywords": "Samuel Cobas, desarrollador frontend, portfolio, React, TypeScript",
-		"siteAuthor": "Samuel Cobas",
-		"siteUrl": "https://samuel-cobas-portfolio.vercel.app",
 		"ogImageAlt": "Imagen de previsualización del portfolio de Samuel Cobas",
 		"pages": {
 			"home": {
 				"title": "Samuel Cobas Portfolio",
-				"description": "Portfolio de desarrollo frontend orientado a producto con proyectos seleccionados, contexto profesional y CV",
-				"path": "/"
+				"description": "Portfolio de desarrollo frontend orientado a producto con proyectos seleccionados, contexto profesional y CV"
 			},
 			"about": {
 				"title": "Sobre mí",
-				"description": "Stack principal, pensamiento de producto, prácticas de calidad y enfoque de Samuel Cobas en el desarrollo frontend",
-				"path": "/about"
+				"description": "Stack principal, pensamiento de producto, prácticas de calidad y enfoque de Samuel Cobas en el desarrollo frontend"
 			},
 			"projects": {
 				"title": "Proyectos",
-				"description": "Proyectos seleccionados de frontend, XR y entrega de producto desarrollados por Samuel Cobas",
-				"path": "/project"
+				"description": "Proyectos seleccionados de frontend, XR y entrega de producto desarrollados por Samuel Cobas"
 			},
 			"resume": {
 				"title": "CV",
-				"description": "Resumen del CV y descarga del documento de Samuel Cobas, con experiencia, stack y responsabilidades que están ampliándose",
-				"path": "/resume"
+				"description": "Resumen del CV y descarga del documento de Samuel Cobas, con experiencia, stack y responsabilidades que están ampliándose"
 			}
 		}
 	},
-	"site": {
+	"common": {
 		"siteLabel": "Portfolio",
-		"navigationLabels": {
+		"skipToContentLabel": "Ir al contenido principal",
+		"profileLabel": "perfil",
+		"newTabSuffix": "se abre en una pestaña nueva"
+	},
+	"nav": {
+		"items": {
 			"home": "Inicio",
 			"about": "Sobre mí",
 			"projects": "Proyectos",
 			"resume": "CV"
 		},
-		"homeHero": {
+		"logoAlt": "Logotipo de Samuel Cobas",
+		"primaryLabel": "Navegación principal",
+		"mobileLabel": "Navegación móvil",
+		"sourceLabel": "Código",
+		"languageLabel": "Idioma",
+		"openMenuLabel": "Abrir menú de navegación",
+		"closeMenuLabel": "Cerrar menú de navegación"
+	},
+	"footer": {
+		"credit": "Diseñado y desarrollado por Samuel Cobas",
+		"copyrightSuffix": "SB",
+		"contactLabel": "Contacto"
+	},
+	"notFound": {
+		"eyebrow": "404",
+		"title": "Página no encontrada",
+		"description": "La ruta que has solicitado no existe. Puedes volver al inicio o ir a otra sección del portfolio",
+		"goHomeLabel": "Volver al inicio"
+	},
+	"home": {
+		"hero": {
 			"eyebrow": "Hola, soy Samuel Cobas",
 			"title": "Desarrollador frontend centrado en construir productos digitales fiables con React y TypeScript",
 			"description": "Construyo funcionalidades orientadas a producto con foco en código mantenible, interfaces claras, calidad y necesidades reales de las personas usuarias",
 			"roles": ["Desarrollador Frontend", "React, TypeScript y TanStack", "Desarrollador orientado a producto", "Colaborador con mentalidad QA"],
+			"traits": ["React", "TypeScript", "Visión de producto"],
 			"primaryCtaLabel": "Conóceme mejor",
 			"secondaryCtaLabel": "Ver código",
-			"illustrationAlt": "Ilustración de Samuel Cobas trabajando en su escritorio"
+			"portraitAlt": "Retrato de Samuel Cobas"
 		},
-		"homeAbout": {
+		"about": {
 			"eyebrow": "En resumen",
 			"title": "Desarrollo frontend con visión de producto y foco en una entrega fiable",
 			"paragraphs": [
 				"Construyo interfaces claras y mantenibles con React y TypeScript, teniendo presentes las necesidades de las personas usuarias, la calidad y el flujo completo del producto"
-			],
-			"portraitAlt": "Retrato de Samuel Cobas"
-		},
-		"header": {
-			"logoAlt": "Logotipo de Samuel Cobas",
-			"primaryNavLabel": "Navegación principal",
-			"mobileNavLabel": "Navegación móvil",
-			"sourceLabel": "Código",
-			"languageLabel": "Idioma",
-			"openMenuLabel": "Abrir menú de navegación",
-			"closeMenuLabel": "Cerrar menú de navegación"
-		},
-		"footer": {
-			"credit": "Diseñado y desarrollado por Samuel Cobas",
-			"copyrightSuffix": "SB",
-			"contactLabel": "Contacto",
-			"email": "samu.cobas.ort@gmail.com",
-			"externalProfileSuffix": "se abre en una pestaña nueva"
-		},
-		"notFound": {
-			"eyebrow": "404",
-			"title": "Página no encontrada",
-			"description": "La ruta que has solicitado no existe. Puedes volver al inicio o ir a otra sección del portfolio",
-			"goHomeLabel": "Volver al inicio"
-		},
-		"skipToContentLabel": "Ir al contenido principal",
-		"externalProfileLabel": "perfil"
+			]
+		}
 	},
 	"about": {
 		"eyebrow": "Sobre mí",
@@ -88,33 +82,38 @@
 			"Organizo el trabajo, reviso diseños y flujos de usuario, resuelvo dudas, planteo un enfoque, implemento la funcionalidad y pruebo el resultado con Vitest y Playwright. También trabajo con Git mediante ramas atómicas y enfocadas",
 			"Colaboro con diseño en mejoras de UX, con producto para definir el flujo más claro y con QA mediante pruebas directas en la aplicación. Cuando una funcionalidad no está clara, la reviso primero con diseño, después con el liderazgo técnico y finalmente con producto"
 		],
-		"skillsTitle": "Stack principal",
-		"toolsTitle": "Herramientas y flujo de QA",
-		"skills": ["JavaScript", "TypeScript", "React", "Nextjs", "Nodejs", "SQL", "MongoDB", "Testing de APIs"],
-		"tools": [
-			"GitHub",
-			"Vitest",
-			"Playwright",
-			"Postman",
-			"Swagger / OpenAPI",
-			"Figma",
-			"MySQL Workbench",
-			"Conceptos básicos de Docker",
-			"Ramas atómicas con Git"
-		],
-		"aiTitle": "Cómo trabajo con IA",
-		"aiDescription": "La IA forma parte de mi flujo de trabajo diario y elijo el modelo según lo que necesita cada tarea",
-		"aiTools": ["Claude", "GitHub Copilot", "Gemini"],
-		"aiPractices": [
-			"Primero la propuesta: la IA plantea el cambio y yo apruebo el enfoque antes de que se escriba código",
-			"Reviso cada línea y no entra nada que no haya leído y entendido",
-			"Los cambios son pequeños y se verifican con comprobación de tipos, linting y pruebas de humo",
-			"Las reglas del proyecto están por escrito, para que la IA siga las convenciones del repositorio"
-		],
-		"aiProof": "Este portfolio está hecho así y la configuración es pública",
-		"aiRulesLinkLabel": "Reglas del proyecto",
-		"aiSkillsLinkLabel": "Skills propias",
-		"illustrationAlt": "Ilustración para la sección sobre mí"
+		"illustrationAlt": "Ilustración para la sección sobre mí",
+		"stack": {
+			"title": "Stack principal",
+			"items": ["JavaScript", "TypeScript", "React", "Nextjs", "Nodejs", "SQL", "MongoDB", "Testing de APIs"]
+		},
+		"tools": {
+			"title": "Herramientas y flujo de QA",
+			"items": [
+				"GitHub",
+				"Vitest",
+				"Playwright",
+				"Postman",
+				"Swagger / OpenAPI",
+				"Figma",
+				"MySQL Workbench",
+				"Conceptos básicos de Docker",
+				"Ramas atómicas con Git"
+			]
+		},
+		"ai": {
+			"title": "Cómo trabajo con IA",
+			"description": "La IA forma parte de mi flujo de trabajo diario y elijo el modelo según lo que necesita cada tarea",
+			"practices": [
+				"Primero la propuesta: la IA plantea el cambio y yo apruebo el enfoque antes de que se escriba código",
+				"Reviso cada línea y no entra nada que no haya leído y entendido",
+				"Los cambios son pequeños y se verifican con comprobación de tipos, linting y pruebas de humo",
+				"Las reglas del proyecto están por escrito, para que la IA siga las convenciones del repositorio"
+			],
+			"proof": "Este portfolio está hecho así y la configuración es pública",
+			"rulesLinkLabel": "Reglas del proyecto",
+			"skillsLinkLabel": "Skills propias"
+		}
 	},
 	"resume": {
 		"intro": {

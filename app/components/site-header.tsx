@@ -29,13 +29,13 @@ export function SiteHeader() {
 	})
 	const basePath = pathname
 	const localizedSearch = { lang: locale }
-	const { header, navigationLabels, siteLabel } = messages.site
+	const { common, nav } = messages
 	const navigationItems = SITE_NAV_ITEMS.map(item => ({
 		...item,
-		label: navigationLabels[item.labelKey],
+		label: nav.items[item.labelKey],
 		icon: navIcons[item.labelKey]
 	}))
-	const { closeMenuLabel, languageLabel, /* logoAlt, */ mobileNavLabel, openMenuLabel, primaryNavLabel, sourceLabel } = header
+	const { closeMenuLabel, languageLabel, /* logoAlt, */ mobileLabel, openMenuLabel, primaryLabel, sourceLabel } = nav
 	const [isOpen, setIsOpen] = useState(false)
 	const [isScrolled, setIsScrolled] = useState(false)
 	const [isHidden, setIsHidden] = useState(false)
@@ -118,10 +118,10 @@ export function SiteHeader() {
 						<span aria-hidden className='hidden text-cyan-300/70 sm:inline'>
 							/
 						</span>
-						<span className='hidden font-mono text-xs lowercase text-stone-400 transition group-hover:text-cyan-200 sm:inline'>{siteLabel}</span>
+						<span className='hidden font-mono text-xs lowercase text-stone-400 transition group-hover:text-cyan-200 sm:inline'>{common.siteLabel}</span>
 					</Link>
 
-					<nav aria-label={primaryNavLabel} className='hidden items-center gap-2 md:flex'>
+					<nav aria-label={primaryLabel} className='hidden items-center gap-2 md:flex'>
 						{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
 							const isActive = basePath === itemBasePath
 
@@ -175,7 +175,7 @@ export function SiteHeader() {
 					<Render.If>
 							<button aria-hidden className='fixed inset-0 z-[-1] bg-slate-950/20 md:hidden' onClick={() => setIsOpen(false)} tabIndex={-1} type='button' />
 							<nav
-								aria-label={mobileNavLabel}
+								aria-label={mobileLabel}
 								id='mobile-navigation'
 								className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
 								<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
