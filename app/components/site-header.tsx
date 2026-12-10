@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Code2, FileText, FolderKanban, Home, Languages, Menu, User, X } from 'lucide-react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
+import Render from '@/components/ui/render'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SITE_HEADER_HIDE_OFFSET_PX, SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@/lib/constants'
 import { useI18n } from '@/lib/i18n'
@@ -67,26 +68,29 @@ export function SiteHeader() {
 			<div
 				className={cn(
 					'relative inline-flex items-center gap-2 overflow-hidden border border-cyan-300/12 bg-slate-950/90 text-stone-100 shadow-lg shadow-slate-950/30 ring-1 ring-white/5 transition duration-200 hover:border-cyan-300/20 hover:bg-slate-950',
-					isMobile ? 'w-full rounded-2xl px-4 py-3' : 'rounded-full px-3 py-2'
+					isMobile && 'w-full rounded-2xl px-4 py-3',
+					!isMobile && 'rounded-full px-3 py-2'
 				)}>
 				<div aria-hidden className='absolute inset-x-0 top-0 h-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent)]' />
 				<Languages className='size-4 shrink-0 text-stone-300' />
-				{isMobile ? <span className='text-sm font-medium text-stone-100'>{languageLabel}</span> : <span className='sr-only'>{languageLabel}</span>}
+				<span className={cn(isMobile && 'text-sm font-medium text-stone-100', !isMobile && 'sr-only')}>{languageLabel}</span>
 				<Select onValueChange={handleLocaleChange} value={locale}>
 					<SelectTrigger
 						aria-label={languageLabel}
 						className={cn(
 							'relative border-0 bg-transparent px-0 py-0 shadow-none hover:bg-transparent focus-visible:border-transparent focus-visible:ring-0 data-[state=open]:bg-transparent',
-							isMobile
-								? 'ml-auto h-auto min-w-18 justify-end gap-2 text-sm font-semibold'
-								: 'h-auto min-w-11 justify-end gap-1 text-xs font-semibold uppercase tracking-[0.2em]'
+							isMobile && 'ml-auto h-auto min-w-18 justify-end gap-2 text-sm font-semibold',
+							!isMobile && 'h-auto min-w-11 justify-end gap-1 text-xs font-semibold uppercase tracking-[0.2em]'
 						)}>
 						<SelectValue>{triggerLabel}</SelectValue>
 					</SelectTrigger>
 					<SelectContent align={isMobile ? 'end' : 'center'} side='bottom'>
 						{localeOptions.map(({ value, shortLabel, label }) => (
 							<SelectItem key={value} value={value}>
-								{isMobile ? label : shortLabel}
+								<Render value={isMobile}>
+									<Render.If>{label}</Render.If>
+									<Render.Else>{shortLabel}</Render.Else>
+								</Render>
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -127,9 +131,9 @@ export function SiteHeader() {
 									key={itemBasePath}
 									className={cn(
 										'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-200',
-										isActive
-											? 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20'
-											: 'border-transparent text-stone-200 hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-cyan-300/10 hover:text-white'
+										isActive && 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20',
+										!isActive &&
+											'border-transparent text-stone-200 hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-cyan-300/10 hover:text-white'
 									)}
 									search={localizedSearch}
 									to={itemBasePath}>
@@ -156,55 +160,62 @@ export function SiteHeader() {
 						className='inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-stone-100 transition hover:bg-white/10 md:hidden'
 						onClick={() => setIsOpen(open => !open)}
 						type='button'>
-						{isOpen ? <X className='size-4' /> : <Menu className='size-4' />}
+						<Render value={isOpen}>
+							<Render.If>
+								<X className='size-4' />
+							</Render.If>
+							<Render.Else>
+								<Menu className='size-4' />
+							</Render.Else>
+						</Render>
 					</button>
 				</div>
 
-				{isOpen ? (
-					<>
-						<button aria-hidden className='fixed inset-0 z-[-1] bg-slate-950/20 md:hidden' onClick={() => setIsOpen(false)} tabIndex={-1} type='button' />
-						<nav
-							aria-label={mobileNavLabel}
-							id='mobile-navigation'
-							className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
-							<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
-							<div aria-hidden className='absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
-							{renderLocaleSelect('mobile')}
+				<Render value={isOpen}>
+					<Render.If>
+							<button aria-hidden className='fixed inset-0 z-[-1] bg-slate-950/20 md:hidden' onClick={() => setIsOpen(false)} tabIndex={-1} type='button' />
+							<nav
+								aria-label={mobileNavLabel}
+								id='mobile-navigation'
+								className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
+								<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
+								<div aria-hidden className='absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
+								{renderLocaleSelect('mobile')}
 
-							{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
-								const isActive = basePath === itemBasePath
+								{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
+									const isActive = basePath === itemBasePath
 
-								return (
-									<Link
-										aria-current={isActive ? 'page' : undefined}
-										key={itemBasePath}
-										className={cn(
-											'relative inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition duration-200',
-											isActive
-												? 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20'
-												: 'border-white/10 bg-white/3 text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
-										)}
-										onClick={() => setIsOpen(false)}
-										search={localizedSearch}
-										to={itemBasePath}>
-										<Icon className='size-4' />
-										{label}
-									</Link>
-								)
-							})}
+									return (
+										<Link
+											aria-current={isActive ? 'page' : undefined}
+											key={itemBasePath}
+											className={cn(
+												'relative inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition duration-200',
+												isActive && 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20',
+												!isActive &&
+													'border-white/10 bg-white/3 text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+											)}
+											onClick={() => setIsOpen(false)}
+											search={localizedSearch}
+											to={itemBasePath}>
+											<Icon className='size-4' />
+											{label}
+										</Link>
+									)
+								})}
 
-							<a
-								className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
-								href={portfolioRepoUrl}
-								onClick={() => setIsOpen(false)}
-								rel='noopener noreferrer'
-								target='_blank'>
-								<Code2 className='size-4' />
-								{sourceLabel}
-							</a>
-						</nav>
-					</>
-				) : null}
+								<a
+									className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+									href={portfolioRepoUrl}
+									onClick={() => setIsOpen(false)}
+									rel='noopener noreferrer'
+									target='_blank'>
+									<Code2 className='size-4' />
+									{sourceLabel}
+								</a>
+							</nav>
+					</Render.If>
+				</Render>
 			</div>
 		</header>
 	)

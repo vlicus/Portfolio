@@ -1,5 +1,6 @@
 import { ArrowUpRight, Code2 } from 'lucide-react'
 
+import Render from '@/components/ui/render'
 import type { ProjectItem } from '@/lib/projects'
 
 type ProjectCardProps = Readonly<{
@@ -49,17 +50,19 @@ export function ProjectCard(context: ProjectCardProps) {
 						<Code2 className='size-4' />
 						{labels.source}
 					</a>
-					{demo ? (
-						<a
-							aria-label={`${title} ${labels.liveDemoAriaSuffix}`}
-							className='inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-50 transition hover:border-cyan-300/50 hover:bg-cyan-300/20 hover:text-white'
-							href={demo}
-							rel='noopener noreferrer'
-							target='_blank'>
-							<ArrowUpRight className='size-4' />
-							{labels.liveDemo}
-						</a>
-					) : null}
+					<Render value={demo}>
+						<Render.If>
+							<a
+								aria-label={`${title} ${labels.liveDemoAriaSuffix}`}
+								className='inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-50 transition hover:border-cyan-300/50 hover:bg-cyan-300/20 hover:text-white'
+								href={demo}
+								rel='noopener noreferrer'
+								target='_blank'>
+								<ArrowUpRight className='size-4' />
+								{labels.liveDemo}
+							</a>
+						</Render.If>
+					</Render>
 				</div>
 			</div>
 		</article>
