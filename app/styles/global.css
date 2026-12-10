@@ -3,6 +3,31 @@
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/inter';
 
+/* Light when the theme cookie says so (class on <html>), or when there is no cookie and the browser prefers light. Dark in every other case. */
+@custom-variant light {
+	&:where(.light, .light *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: light) {
+		&:where(:root:not(.dark), :root:not(.dark) *) {
+			@slot;
+		}
+	}
+}
+
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not(.light), :root:not(.light) *) {
+			@slot;
+		}
+	}
+}
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -208,41 +233,7 @@ body {
 	}
 
 	:root {
-		--background: oklch(1 0 0);
-		--foreground: oklch(0.145 0 0);
-		--card: oklch(1 0 0);
-		--card-foreground: oklch(0.145 0 0);
-		--popover: oklch(1 0 0);
-		--popover-foreground: oklch(0.145 0 0);
-		--primary: oklch(0.205 0 0);
-		--primary-foreground: oklch(0.985 0 0);
-		--secondary: oklch(0.97 0 0);
-		--secondary-foreground: oklch(0.205 0 0);
-		--muted: oklch(0.97 0 0);
-		--muted-foreground: oklch(0.556 0 0);
-		--accent: oklch(0.97 0 0);
-		--accent-foreground: oklch(0.205 0 0);
-		--destructive: oklch(0.577 0.245 27.325);
-		--border: oklch(0.922 0 0);
-		--input: oklch(0.922 0 0);
-		--ring: oklch(0.708 0 0);
-		--chart-1: oklch(0.87 0 0);
-		--chart-2: oklch(0.556 0 0);
-		--chart-3: oklch(0.439 0 0);
-		--chart-4: oklch(0.371 0 0);
-		--chart-5: oklch(0.269 0 0);
 		--radius: 0.625rem;
-		--sidebar: oklch(0.985 0 0);
-		--sidebar-foreground: oklch(0.145 0 0);
-		--sidebar-primary: oklch(0.205 0 0);
-		--sidebar-primary-foreground: oklch(0.985 0 0);
-		--sidebar-accent: oklch(0.97 0 0);
-		--sidebar-accent-foreground: oklch(0.205 0 0);
-		--sidebar-border: oklch(0.922 0 0);
-		--sidebar-ring: oklch(0.708 0 0);
-	}
-
-	.dark {
 		--background: oklch(0.17 0.01 255);
 		--foreground: oklch(0.985 0 0);
 		--card: oklch(0.22 0.015 255);
@@ -274,6 +265,58 @@ body {
 		--sidebar-accent-foreground: oklch(0.985 0 0);
 		--sidebar-border: oklch(1 0 0 / 10%);
 		--sidebar-ring: oklch(0.556 0 0);
+
+		@variant light {
+			--background: oklch(1 0 0);
+			--foreground: oklch(0.145 0 0);
+			--card: oklch(1 0 0);
+			--card-foreground: oklch(0.145 0 0);
+			--popover: oklch(1 0 0);
+			--popover-foreground: oklch(0.145 0 0);
+			--primary: oklch(0.205 0 0);
+			--primary-foreground: oklch(0.985 0 0);
+			--secondary: oklch(0.97 0 0);
+			--secondary-foreground: oklch(0.205 0 0);
+			--muted: oklch(0.97 0 0);
+			--muted-foreground: oklch(0.556 0 0);
+			--accent: oklch(0.97 0 0);
+			--accent-foreground: oklch(0.205 0 0);
+			--destructive: oklch(0.577 0.245 27.325);
+			--border: oklch(0.922 0 0);
+			--input: oklch(0.922 0 0);
+			--ring: oklch(0.708 0 0);
+			--chart-1: oklch(0.87 0 0);
+			--chart-2: oklch(0.556 0 0);
+			--chart-3: oklch(0.439 0 0);
+			--chart-4: oklch(0.371 0 0);
+			--chart-5: oklch(0.269 0 0);
+			--sidebar: oklch(0.985 0 0);
+			--sidebar-foreground: oklch(0.145 0 0);
+			--sidebar-primary: oklch(0.205 0 0);
+			--sidebar-primary-foreground: oklch(0.985 0 0);
+			--sidebar-accent: oklch(0.97 0 0);
+			--sidebar-accent-foreground: oklch(0.205 0 0);
+			--sidebar-border: oklch(0.922 0 0);
+			--sidebar-ring: oklch(0.708 0 0);
+
+			/* shortcut: the components use fixed dark-theme palette classes, so light mode mirrors the shades they use instead of restyling each one; move a component to the semantic tokens above when its light look needs hand tuning. Literal values because the palette variables cannot point at each other. black stays so shadows remain dark. */
+			--color-white: oklch(14.7% 0.004 49.25);
+			--color-stone-100: oklch(21.6% 0.006 56.043);
+			--color-stone-200: oklch(26.8% 0.007 34.298);
+			--color-stone-300: oklch(37.4% 0.01 67.558);
+			--color-stone-400: oklch(44.4% 0.011 73.639);
+			--color-stone-700: oklch(86.9% 0.005 56.366);
+			--color-stone-900: oklch(97% 0.001 106.424);
+			--color-stone-950: oklch(98.5% 0.001 106.423);
+			--color-slate-950: oklch(98.4% 0.003 247.858);
+			--color-cyan-50: oklch(30.2% 0.056 229.695);
+			--color-cyan-100: oklch(39.8% 0.07 227.392);
+			--color-cyan-200: oklch(45% 0.085 224.283);
+			--color-cyan-300: oklch(52% 0.105 223.128);
+			--color-cyan-400: oklch(60.9% 0.126 221.723);
+			--color-cyan-950: oklch(98.4% 0.019 200.873);
+			--color-sky-300: oklch(50% 0.134 242.749);
+		}
 	}
 
 	* {

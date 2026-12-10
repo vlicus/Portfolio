@@ -9,9 +9,11 @@ import { I18nProvider, useI18n } from '@/lib/i18n'
 import { defaultLocale, validateRootSearch } from '@/lib/locale'
 import { useTranslations } from '@/lib/messages'
 import { createRootHead } from '@/lib/metadata'
+import { getTheme } from '@/lib/theme'
 
 export const Route = createRootRoute({
 	validateSearch: validateRootSearch,
+	loader: () => ({ theme: getTheme() }),
 	head: ({ match }) => {
 		const { lang } = match.search
 		return createRootHead(lang ?? defaultLocale)
@@ -33,9 +35,10 @@ function RootComponent() {
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 	const { locale } = useI18n()
 	const messages = useTranslations()
+	const { theme } = Route.useLoaderData()
 
 	return (
-		<html lang={locale} className='dark'>
+		<html lang={locale} className={theme}>
 			<head>
 				<HeadContent />
 			</head>

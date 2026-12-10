@@ -40,6 +40,7 @@
 		"mobileLabel": "Mobile navigation",
 		"sourceLabel": "Source",
 		"languageLabel": "Language",
+		"themeLabel": "Toggle theme",
 		"openMenuLabel": "Open navigation menu",
 		"closeMenuLabel": "Close navigation menu"
 	},

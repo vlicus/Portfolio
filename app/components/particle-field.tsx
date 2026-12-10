@@ -31,7 +31,7 @@ export function ParticleField() {
 		let lastScroll = 0
 
 		const line = (from: { x: number; y: number }, to: { x: number; y: number }, alpha: number) => {
-			context.strokeStyle = `rgba(103, 232, 249, ${alpha})`
+			context.globalAlpha = alpha
 			context.beginPath()
 			context.moveTo(from.x, from.y)
 			context.lineTo(to.x, to.y)
@@ -40,7 +40,11 @@ export function ParticleField() {
 
 		const draw = () => {
 			context.clearRect(0, 0, width, height)
-			context.fillStyle = 'rgba(165, 243, 252, 0.7)'
+			// The colour comes from the canvas text colour, read every frame so the field follows the theme
+			const color = getComputedStyle(canvas).color
+
+			context.strokeStyle = color
+			context.fillStyle = color
 
 			points.forEach((point, index) => {
 				const pointerDistance = Math.hypot(point.x - pointer.x, point.y - pointer.y)
@@ -54,6 +58,7 @@ export function ParticleField() {
 					if (distance < LINK_DISTANCE_PX) line(point, other, 0.22 * (1 - distance / LINK_DISTANCE_PX))
 				}
 
+				context.globalAlpha = 0.7
 				context.beginPath()
 				context.arc(point.x, point.y, 1.6, 0, Math.PI * 2)
 				context.fill()
@@ -158,5 +163,5 @@ export function ParticleField() {
 		}
 	}, [])
 
-	return <canvas ref={canvasRef} className='absolute inset-0 hidden size-full opacity-50 sm:block' />
+	return <canvas ref={canvasRef} className='absolute inset-0 hidden size-full text-cyan-300 opacity-50 sm:block' />
 }
