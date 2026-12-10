@@ -89,7 +89,7 @@ function NotFoundPageContent() {
 					{[
 						{ to: '/', label: goHomeLabel },
 						{ to: '/about', label: about },
-						{ to: '/project', label: projects }
+						{ to: '/projects', label: projects }
 					].map(({ to, label }) => (
 						<Link
 							key={to}
