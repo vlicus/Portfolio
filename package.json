@@ -42,7 +42,7 @@
 		"dev": "vite dev --port 3002",
 		"build": "vite build",
 		"lint": "eslint app scripts vite.config.ts --max-warnings=0",
-		"smoke": "pnpm build && node scripts/smoke-routes.mjs",
+		"smoke": "pnpm build && node --test scripts/smoke-routes.mjs",
 		"start": "vite preview",
 		"typecheck": "tsc --noEmit"
 	},
