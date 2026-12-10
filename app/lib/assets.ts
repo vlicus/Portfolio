@@ -1,5 +1,6 @@
 export { default as aboutImage } from '@assets/about.png'
 export { default as avatarImage } from '@assets/avatar.png'
+export { default as brandMark } from '@assets/brand-mark.png'
 export { default as homeIllustration } from '@assets/home-main.svg'
 export { default as alquilerSeguroImage } from '@assets/Projects/Alquiler_Seguro_Laptop.png'
 export { default as pokeFinderImage } from '@assets/Projects/Pokefinder_Laptop.png'

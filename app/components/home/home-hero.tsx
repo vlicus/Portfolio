@@ -1,5 +1,5 @@
 import { useEffect, useState, type PointerEvent } from 'react'
-import { avatarImage } from '@lib/assets'
+import { avatarImage, brandMark } from '@lib/assets'
 import { HOME_HERO_TYPING } from '@lib/constants'
 import { useTranslations } from '@lib/messages'
 
@@ -57,6 +57,12 @@ export function HomeHero() {
 
 			<div className='relative mx-auto mt-4 w-full max-w-md gap-4'>
 				<div className='absolute inset-0 -z-10 scale-95 rounded-full bg-cyan-400/12 blur-3xl' />
+				{/* Brand mark as a watermark: the image is only the mask, so the colour follows the theme */}
+				<div
+					aria-hidden
+					className='absolute -inset-x-16 -inset-y-10 -z-10 bg-cyan-300/10'
+					style={{ maskImage: `url(${brandMark})`, maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center' }}
+				/>
 				<div className='absolute inset-5 -z-10 rounded-4xl bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]' />
 				<div className='absolute -left-3 top-8 hidden h-px w-16 bg-linear-to-r from-cyan-300/0 via-cyan-300/70 to-cyan-300/0 lg:block' />
 				<div className='absolute -right-3 bottom-12 hidden h-px w-20 bg-linear-to-r from-cyan-300/0 via-cyan-300/60 to-cyan-300/0 lg:block' />
