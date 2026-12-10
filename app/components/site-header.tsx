@@ -102,8 +102,8 @@ export function SiteHeader() {
 	return (
 		<header
 			className={cn(
-				// focus-within keeps the bar reachable by keyboard while it is scrolled away
-				'sticky top-0 z-50 px-3 pt-3 transition duration-300 focus-within:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pt-4',
+				// Keyboard focus brings the bar back while it is scrolled away; focus left behind by a mouse click must not, or it never hides again
+				'sticky top-0 z-50 px-3 pt-3 transition duration-300 has-focus-visible:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pt-4',
 				isHidden && !isOpen && '-translate-y-full'
 			)}>
 			<div
