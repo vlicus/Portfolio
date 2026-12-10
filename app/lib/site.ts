@@ -8,6 +8,9 @@ export type SocialLink = {
 
 export const name = 'Samuel Cobas'
 export const portfolioRepoUrl = 'https://github.com/vlicus/Portfolio'
+export const siteUrl = 'https://samuel-cobas-portfolio.vercel.app'
+export const contactEmail = 'samu.cobas.ort@gmail.com'
+export const aiTools = ['Claude', 'GitHub Copilot', 'Gemini'] as const
 
 export const socialLinks: SocialLink[] = [
 	{ label: 'GitHub', href: 'https://github.com/vlicus', icon: Code2 },

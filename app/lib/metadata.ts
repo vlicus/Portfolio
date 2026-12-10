@@ -1,5 +1,6 @@
 import { localizePath, type Locale } from '@/lib/locale'
 import { getMessages } from '@/lib/messages'
+import { name, siteUrl } from '@/lib/site'
 
 export type PageKey = 'home' | 'about' | 'projects' | 'resume'
 
@@ -8,7 +9,7 @@ export function getRootMetadata(locale: Locale) {
 
 	return {
 		...metadata,
-		ogImageUrl: `${metadata.siteUrl}/og-image.png`
+		ogImageUrl: `${siteUrl}/og-image.png`
 	}
 }
 
@@ -38,7 +39,7 @@ export function createRootHead(locale: Locale) {
 			{ name: 'theme-color', content: '#140f23' },
 			{ title: rootMeta.siteTitle },
 			{ name: 'keywords', content: rootMeta.siteKeywords },
-			{ name: 'author', content: rootMeta.siteAuthor },
+			{ name: 'author', content: name },
 			{ property: 'og:type', content: 'website' },
 			{ property: 'og:site_name', content: rootMeta.siteTitle },
 			{ property: 'og:image', content: rootMeta.ogImageUrl },
@@ -59,7 +60,7 @@ export function createPageHead(locale: Locale, path: string, pageKey: PageKey) {
 	const rootMeta = getRootMetadata(locale)
 	const pageMeta = getPageMetadata(locale)[pageKey]
 	const pageTitle = pageMeta.title === rootMeta.siteTitle ? pageMeta.title : `${pageMeta.title} | ${rootMeta.siteTitle}`
-	const pageUrl = new URL(localizePath(path, locale, ''), rootMeta.siteUrl).toString()
+	const pageUrl = new URL(localizePath(path, locale, ''), siteUrl).toString()
 
 	return {
 		meta: [

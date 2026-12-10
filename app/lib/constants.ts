@@ -5,8 +5,6 @@ export const HOME_HERO_TYPING = {
 	roleSwitchDelayMs: 220
 } as const
 
-export const HOME_HERO_TRAITS = ['React', 'TypeScript', 'Product Thinking'] as const
-
 export const HOME_HERO_PARTICLES = [
 	{ left: '8%', top: '18%', size: 8, delay: '0s', duration: '14s' },
 	{ left: '18%', top: '68%', size: 5, delay: '1.2s', duration: '16s' },

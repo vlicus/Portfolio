@@ -1,9 +1,9 @@
 import { Mail } from 'lucide-react'
 import { useTranslations } from '@/lib/messages'
-import { footerLinks, name } from '@/lib/site'
+import { contactEmail, footerLinks } from '@/lib/site'
 
 export function SiteFooter() {
-	const { footer } = useTranslations().site
+	const { common, footer } = useTranslations()
 	const year = new Date().getFullYear()
 
 	return (
@@ -18,16 +18,16 @@ export function SiteFooter() {
 
 				<div className='flex items-center justify-center gap-3 sm:justify-start'>
 					<a
-						aria-label={`${footer.contactLabel}: ${footer.email}`}
+						aria-label={`${footer.contactLabel}: ${contactEmail}`}
 						className='inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-stone-100 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100'
-						href={`mailto:${footer.email}`}
-						title={footer.email}>
+						href={`mailto:${contactEmail}`}
+						title={contactEmail}>
 						<Mail className='size-4' />
 					</a>
 					{footerLinks.map(({ label, href, icon: Icon }) => (
 						<a
 							key={label}
-							aria-label={`${name} on ${label} (${footer.externalProfileSuffix})`}
+							aria-label={`${label} ${common.profileLabel} (${common.newTabSuffix})`}
 							className='inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-stone-100 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100'
 							href={href}
 							rel='noopener noreferrer'

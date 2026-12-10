@@ -1,11 +1,11 @@
 import { useEffect, useState, type PointerEvent } from 'react'
 import { HeroParticles } from '@/components/home/hero-particles'
 import { avatarImage } from '@/lib/assets'
-import { HOME_HERO_TRAITS, HOME_HERO_TYPING } from '@/lib/constants'
+import { HOME_HERO_TYPING } from '@/lib/constants'
 import { useTranslations } from '@/lib/messages'
 
 export function HomeHero() {
-	const { homeHero, homeAbout } = useTranslations().site
+	const { hero } = useTranslations().home
 	return (
 		<section className='relative isolate grid gap-10 py-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-center lg:gap-14 '>
 			<div aria-hidden className='absolute inset-0 -z-10'>
@@ -27,15 +27,15 @@ export function HomeHero() {
 
 			<div className='space-y-6 sm:space-y-8 ml-2'>
 				<div className='space-y-4'>
-					<p className='text-sm font-medium uppercase  tracking-[0.3em] text-cyan-300'>{homeHero.eyebrow}</p>
-					<h1 className='max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-5xl'>{homeHero.title}</h1>
-					<p className='max-w-2xl text-base leading-7 text-stone-300'>{homeHero.description}</p>
+					<p className='text-sm font-medium uppercase  tracking-[0.3em] text-cyan-300'>{hero.eyebrow}</p>
+					<h1 className='max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-5xl'>{hero.title}</h1>
+					<p className='max-w-2xl text-base leading-7 text-stone-300'>{hero.description}</p>
 				</div>
 
-				<TypedRoleLine key={homeHero.roles.join('||')} roles={homeHero.roles} />
+				<TypedRoleLine key={hero.roles.join('||')} roles={hero.roles} />
 
 				<div className='flex pointer-events-none flex-wrap gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-stone-400'>
-					{HOME_HERO_TRAITS.map(trait => (
+					{hero.traits.map(trait => (
 						<span key={trait} className='rounded-full border border-white/10 bg-white/4 px-3 py-1.5 text-stone-300'>
 							{trait}
 						</span>
@@ -45,13 +45,13 @@ export function HomeHero() {
 				{/* <div className='flex flex-col gap-3 sm:flex-row'>
 					<Button asChild size='lg' className='w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200 sm:w-auto'>
 						<a href='#about'>
-							{homeHero.primaryCtaLabel}
+							{hero.primaryCtaLabel}
 							<ArrowRight className='size-4' />
 						</a>
 					</Button>
 					<Button asChild size='lg' variant='outline' className='w-full border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white sm:w-auto'>
 						<a href={portfolioRepoUrl} rel='noopener noreferrer' target='_blank'>
-							{homeHero.secondaryCtaLabel}
+							{hero.secondaryCtaLabel}
 						</a>
 					</Button>
 				</div> */}
@@ -67,7 +67,7 @@ export function HomeHero() {
 						className='group relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[1.75rem] border border-cyan-300/20 shadow-xl shadow-slate-950/30 transition duration-300 hover:cursor-none hover:border-cyan-300/50'
 						onPointerMove={handlePortraitPointerMove}>
 						<img
-							alt={homeAbout.portraitAlt}
+							alt={hero.portraitAlt}
 							className='size-full object-cover transition duration-300 group-hover:contrast-125 group-hover:saturate-50'
 							src={avatarImage}
 						/>
