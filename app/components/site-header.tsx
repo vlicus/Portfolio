@@ -11,7 +11,6 @@ import { localeSearch, normalizeLocale } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
 import { name, portfolioRepoUrl, resumeUrl } from '@lib/site'
 import { cn } from '@lib/utils'
-// import { logoImage } from '@lib/assets'
 
 const navIcons = {
 	home: Home,
@@ -36,7 +35,7 @@ export function SiteHeader() {
 		label: nav.items[item.labelKey],
 		icon: navIcons[item.labelKey]
 	}))
-	const { languageLabel, /* logoAlt, */ mobileLabel, primaryLabel, resumeLabel, sourceLabel, themeLabel } = nav
+	const { languageLabel, mobileLabel, primaryLabel, resumeLabel, sourceLabel, themeLabel } = nav
 	const { theme } = useLoaderData({ from: '__root__' })
 	const router = useRouter()
 	const [isScrolled, setIsScrolled] = useState(false)
@@ -135,7 +134,6 @@ export function SiteHeader() {
 						/>
 						<div className='flex items-center justify-between gap-4 lg:gap-6'>
 							<div className='flex min-w-0 items-baseline gap-2'>
-								{/* <img alt={logoAlt} className='h-9 w-9 rounded-full border border-white/10 bg-white/5 object-contain p-1 sm:h-10 sm:w-10' src={logoImage} /> */}
 								<Link className='truncate text-base font-semibold tracking-tight text-white' search={localizedSearch} to='/'>
 									{name}
 								</Link>
