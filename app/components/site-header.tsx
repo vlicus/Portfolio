@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Code2, FileText, FolderKanban, Home, Languages, Menu, User, X } from 'lucide-react'
 import { Link, useRouterState } from '@tanstack/react-router'
-
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-// import { logoImage } from '@/lib/assets'
-import { SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '../lib/constants'
+import { SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@/lib/constants'
 import { useI18n } from '@/lib/i18n'
 import { normalizeLocale } from '@/lib/locale'
 import { useTranslations } from '@/lib/messages'
 import { name, portfolioRepoUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
+// import { logoImage } from '@/lib/assets'
 
 const navIcons = {
 	home: Home,
@@ -73,8 +72,8 @@ export function SiteHeader() {
 						className={cn(
 							'relative border-0 bg-transparent px-0 py-0 shadow-none hover:bg-transparent focus-visible:border-transparent focus-visible:ring-0 data-[state=open]:bg-transparent',
 							isMobile
-								? 'ml-auto h-auto min-w-[4.5rem] justify-end gap-2 text-sm font-semibold'
-								: 'h-auto min-w-[2.75rem] justify-end gap-1 text-xs font-semibold uppercase tracking-[0.2em]'
+								? 'ml-auto h-auto min-w-18 justify-end gap-2 text-sm font-semibold'
+								: 'h-auto min-w-11 justify-end gap-1 text-xs font-semibold uppercase tracking-[0.2em]'
 						)}>
 						<SelectValue>{triggerLabel}</SelectValue>
 					</SelectTrigger>
@@ -94,7 +93,7 @@ export function SiteHeader() {
 		<header className='sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4'>
 			<div
 				className={cn(
-					'relative mx-auto flex w-full max-w-6xl flex-col rounded-[1.5rem] border border-white/10 bg-stone-950/75 px-3 py-2.5 shadow-lg shadow-black/20 backdrop-blur transition sm:px-6 sm:py-3',
+					'relative mx-auto flex w-full max-w-6xl flex-col rounded-3xl border border-white/10 bg-stone-950/75 px-3 py-2.5 shadow-lg shadow-black/20 backdrop-blur transition sm:px-6 sm:py-3',
 					isScrolled && 'border-cyan-300/15 bg-stone-950/90 shadow-2xl shadow-cyan-950/10'
 				)}>
 				<div className='flex items-center justify-between gap-4'>
@@ -155,7 +154,7 @@ export function SiteHeader() {
 						<nav
 							aria-label={mobileNavLabel}
 							id='mobile-navigation'
-							className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-[1.5rem] border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
+							className='absolute left-0 right-0 top-[calc(100%+0.75rem)] z-20 grid gap-2 overflow-hidden rounded-3xl border border-cyan-300/12 bg-slate-950 p-3 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 md:hidden'>
 							<div aria-hidden className='absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]' />
 							<div aria-hidden className='absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-300/10 blur-3xl' />
 							{renderLocaleSelect('mobile')}
@@ -171,7 +170,7 @@ export function SiteHeader() {
 											'relative inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition duration-200',
 											isActive
 												? 'border-cyan-300/70 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/20'
-												: 'border-white/10 bg-white/[0.03] text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+												: 'border-white/10 bg-white/3 text-stone-100 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
 										)}
 										onClick={() => setIsOpen(false)}
 										search={localizedSearch}
@@ -183,7 +182,7 @@ export function SiteHeader() {
 							})}
 
 							<a
-								className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
+								className='inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm font-medium text-stone-100 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-50'
 								href={portfolioRepoUrl}
 								onClick={() => setIsOpen(false)}
 								rel='noopener noreferrer'

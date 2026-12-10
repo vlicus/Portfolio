@@ -12,6 +12,9 @@
 
 # private resume source
 /My Resume.docx
+/My Resume Updated.docx
+/My Resume Updated.pdf
+/My Resume ATS.pdf
 
 # misc
 .DS_Store
@@ -26,6 +29,7 @@ yarn-debug.log*
 yarn-error.log*
 
 .eslintcache
+vite.config.timestamp_*
 
 Server/node_modules
 Server/config.js

@@ -32,8 +32,8 @@ export function HomeAbout() {
 			</div>
 
 			<div className='mx-auto flex w-full max-w-xs items-center justify-center'>
-				<div className='relative overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-[linear-gradient(160deg,rgba(34,211,238,0.2),rgba(255,255,255,0.04),transparent)] p-3 shadow-xl shadow-slate-950/30'>
-					<div aria-hidden className='absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent' />
+				<div className='relative overflow-hidden rounded-4xl border border-cyan-300/20 bg-[linear-gradient(160deg,rgba(34,211,238,0.2),rgba(255,255,255,0.04),transparent)] p-3 shadow-xl shadow-slate-950/30'>
+					<div aria-hidden className='absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent' />
 					<img alt={homeAbout.portraitAlt} className='aspect-square w-full rounded-[1.4rem] object-cover' decoding='async' loading='lazy' src={avatarImage} />
 				</div>
 			</div>

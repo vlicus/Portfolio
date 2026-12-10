@@ -11,9 +11,9 @@ export function HomeHero() {
 		<section className='relative isolate grid gap-10 py-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-center lg:gap-14 '>
 			<div aria-hidden className='absolute inset-0 -z-10'>
 				<div className='absolute inset-x-0 top-0 h-48 bg-[radial-gradient(circle_at_top,rgba(125,211,252,0.16),transparent_58%)]' />
-				<div className='absolute left-[-5rem] top-[-2rem] h-52 w-52 rounded-full bg-cyan-400/16 blur-3xl sm:h-72 sm:w-72' />
-				<div className='absolute right-[-6rem] top-1/4 h-52 w-52 rounded-full bg-sky-500/14 blur-3xl sm:h-80 sm:w-80' />
-				<div className='absolute bottom-[-5rem] left-1/4 h-40 w-40 rounded-full bg-cyan-200/8 blur-3xl sm:h-64 sm:w-64' />
+				<div className='absolute -left-20 -top-8 h-52 w-52 rounded-full bg-cyan-400/16 blur-3xl sm:h-72 sm:w-72' />
+				<div className='absolute -right-24 top-1/4 h-52 w-52 rounded-full bg-sky-500/14 blur-3xl sm:h-80 sm:w-80' />
+				<div className='absolute -bottom-20 left-1/4 h-40 w-40 rounded-full bg-cyan-200/8 blur-3xl sm:h-64 sm:w-64' />
 				<div
 					className='absolute inset-0 opacity-30 pointer-events-none'
 					style={{
@@ -37,7 +37,7 @@ export function HomeHero() {
 
 				<div className='flex pointer-events-none flex-wrap gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-stone-400'>
 					{HOME_HERO_TRAITS.map(trait => (
-						<span key={trait} className='rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-stone-300'>
+						<span key={trait} className='rounded-full border border-white/10 bg-white/4 px-3 py-1.5 text-stone-300'>
 							{trait}
 						</span>
 					))}
@@ -60,10 +60,10 @@ export function HomeHero() {
 
 			<div className='relative mx-auto mt-4 w-full max-w-md gap-4'>
 				<div className='absolute inset-0 -z-10 scale-95 rounded-full bg-cyan-400/12 blur-3xl' />
-				<div className='absolute inset-5 -z-10 rounded-[2rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]' />
-				<div className='absolute -left-3 top-8 hidden h-px w-16 bg-gradient-to-r from-cyan-300/0 via-cyan-300/70 to-cyan-300/0 lg:block' />
-				<div className='absolute -right-3 bottom-12 hidden h-px w-20 bg-gradient-to-r from-cyan-300/0 via-cyan-300/60 to-cyan-300/0 lg:block' />
-				<div className='rounded-[2rem] p-4 sm:p-6'>
+				<div className='absolute inset-5 -z-10 rounded-4xl bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]' />
+				<div className='absolute -left-3 top-8 hidden h-px w-16 bg-linear-to-r from-cyan-300/0 via-cyan-300/70 to-cyan-300/0 lg:block' />
+				<div className='absolute -right-3 bottom-12 hidden h-px w-20 bg-linear-to-r from-cyan-300/0 via-cyan-300/60 to-cyan-300/0 lg:block' />
+				<div className='rounded-4xl p-4 sm:p-6'>
 					<div className='mb-4 mx-8 pointer-events-none flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-stone-400'>
 						<span>Frontend Craft</span>
 						<span className='text-cyan-300'>Selected Focus</span>
@@ -132,7 +132,7 @@ function TypedRoleLine({ roles }: { roles: readonly string[] }) {
 	const typedRole = useTypedRole(roles)
 
 	return (
-		<div className='min-h-[3rem]'>
+		<div className='min-h-12'>
 			<div className='inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-stone-100 backdrop-blur'>
 				<span aria-live='polite' className='truncate font-medium text-white'>
 					{typedRole}

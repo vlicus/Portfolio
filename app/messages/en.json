@@ -2,7 +2,7 @@
 	"metadata": {
 		"siteTitle": "Samuel Cobas Portfolio",
 		"siteDescription": "Product-minded frontend developer portfolio with selected projects, background, and resume",
-		"siteKeywords": "Samuel Cobas, frontend developer, portfolio, React, TypeScript, TanStack Query, TanStack Form",
+		"siteKeywords": "Samuel Cobas, frontend developer, portfolio, React, TypeScript",
 		"siteAuthor": "Samuel Cobas",
 		"siteUrl": "https://samuel-cobas-portfolio.vercel.app",
 		"ogImageAlt": "Preview image for the Samuel Cobas portfolio website",
@@ -88,8 +88,20 @@
 		],
 		"skillsTitle": "Core stack",
 		"toolsTitle": "Tools and QA workflow",
-		"skills": ["JavaScript", "TypeScript", "React", "Nextjs", "TanStack Query", "TanStack Form", "Nodejs", "SQL", "MongoDB", "API testing"],
-		"tools": ["VS Code", "GitHub", "Vitest", "Playwright", "Postman", "Swagger / OpenAPI", "Figma", "MySQL Workbench", "Docker basics", "Git atomic branches"],
+		"skills": ["JavaScript", "TypeScript", "React", "Nextjs", "Nodejs", "SQL", "MongoDB", "API testing"],
+		"tools": ["GitHub", "Vitest", "Playwright", "Postman", "Swagger / OpenAPI", "Figma", "MySQL Workbench", "Docker basics", "Git atomic branches"],
+		"aiTitle": "How I work with AI",
+		"aiDescription": "AI is part of my daily workflow, and I choose the model that fits each task",
+		"aiTools": ["Claude", "GitHub Copilot", "Gemini"],
+		"aiPractices": [
+			"Proposal first: the AI lays out the change and I approve the approach before any code is written",
+			"I review every line, and nothing ships that I haven't read and understood",
+			"Changes stay small and are verified with type checks, linting, and smoke tests",
+			"Project rules are written down, so the AI follows the repository's conventions"
+		],
+		"aiProof": "This portfolio is built this way, and the setup is public",
+		"aiRulesLinkLabel": "Project rules",
+		"aiSkillsLinkLabel": "Custom skills",
 		"illustrationAlt": "Illustration for the about section"
 	},
 	"resume": {

@@ -2,7 +2,7 @@
 	"metadata": {
 		"siteTitle": "Samuel Cobas Portfolio",
 		"siteDescription": "Portfoli de desenvolupament frontend orientat a producte amb projectes seleccionats, context professional i CV",
-		"siteKeywords": "Samuel Cobas, desenvolupador frontend, portfoli, React, TypeScript, TanStack Query, TanStack Form",
+		"siteKeywords": "Samuel Cobas, desenvolupador frontend, portfoli, React, TypeScript",
 		"siteAuthor": "Samuel Cobas",
 		"siteUrl": "https://samuel-cobas-portfolio.vercel.app",
 		"ogImageAlt": "Imatge de previsualització del portfolio de Samuel Cobas",
@@ -90,9 +90,8 @@
 		],
 		"skillsTitle": "Stack principal",
 		"toolsTitle": "Eines i flux de QA",
-		"skills": ["JavaScript", "TypeScript", "React", "Next.js", "TanStack Query", "TanStack Form", "Node.js", "SQL", "MongoDB", "Proves d’API"],
+		"skills": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "SQL", "MongoDB", "Proves d’API"],
 		"tools": [
-			"VS Code",
 			"GitHub",
 			"Vitest",
 			"Playwright",
@@ -103,6 +102,18 @@
 			"Conceptes bàsics de Docker",
 			"Branques atòmiques amb Git"
 		],
+		"aiTitle": "Com treballo amb IA",
+		"aiDescription": "La IA forma part del meu flux de treball diari i trio el model segons el que necessita cada tasca",
+		"aiTools": ["Claude", "GitHub Copilot", "Gemini"],
+		"aiPractices": [
+			"Primer la proposta: la IA planteja el canvi i jo aprovo l’enfocament abans que s’escrigui codi",
+			"Reviso cada línia i no hi entra res que no hagi llegit i entès",
+			"Els canvis són petits i es verifiquen amb comprovació de tipus, linting i proves de fum",
+			"Les regles del projecte estan per escrit, perquè la IA segueixi les convencions del repositori"
+		],
+		"aiProof": "Aquest portfolio està fet així i la configuració és pública",
+		"aiRulesLinkLabel": "Regles del projecte",
+		"aiSkillsLinkLabel": "Skills pròpies",
 		"illustrationAlt": "Il·lustració per a la secció sobre mi"
 	},
 	"resume": {

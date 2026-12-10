@@ -25,16 +25,16 @@ export function ProjectCard(context: ProjectCardProps) {
 			<div className='relative overflow-hidden'>
 				<img
 					alt={title}
-					className='pt-5 aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.04]'
+					className='pt-5 aspect-16/10 w-full object-cover transition duration-500 group-hover:scale-[1.04]'
 					decoding='async'
 					loading='lazy'
 					src={image}
 				/>
-				<div className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/70 to-transparent' />
+				<div className='absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-slate-950/70 to-transparent' />
 				<div className='absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_35%,transparent_70%,rgba(255,255,255,0.04))]' />
 			</div>
 			<div className='flex flex-1 flex-col gap-4 p-5 sm:p-6'>
-				<div aria-hidden className='h-px w-14 bg-gradient-to-r from-cyan-300/70 to-transparent' />
+				<div aria-hidden className='h-px w-14 bg-linear-to-r from-cyan-300/70 to-transparent' />
 				<div className='space-y-2'>
 					<h2 className='text-xl font-semibold text-white sm:text-2xl'>{title}</h2>
 					<p className='line-clamp-3 text-sm leading-6 text-stone-300'>{description}</p>
