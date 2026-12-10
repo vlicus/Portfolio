@@ -41,3 +41,5 @@ Server/config.js
 .github
 
 .agents
+# generated CV (published as a GitHub release asset, not from the repo)
+/cv/cv.pdf
