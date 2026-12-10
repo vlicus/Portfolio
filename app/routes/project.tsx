@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Page } from '@/components/page-shell'
-import { ProjectCard } from '@/components/projects/project-card'
-import { defaultLocale, validateRootSearch } from '@/lib/locale'
-import { useTranslations } from '@/lib/messages'
-import { createPageHead } from '@/lib/metadata'
-import { projectDefinitions } from '@/lib/projects'
+import { Page } from '@components/page-shell'
+import { ProjectCard } from '@components/projects/project-card'
+import { defaultLocale, validateRootSearch } from '@lib/locale'
+import { useTranslations } from '@lib/messages'
+import { createPageHead } from '@lib/metadata'
+import { projectDefinitions } from '@lib/projects'
 
 export const Route = createFileRoute('/project')({
 	validateSearch: validateRootSearch,

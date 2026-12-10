@@ -1,4 +1,4 @@
-import { alquilerSeguroImage, pokeFinderImage, vrTourImage } from '@/lib/assets'
+import { alquilerSeguroImage, pokeFinderImage, vrTourImage } from '@lib/assets'
 
 export type ProjectDefinition = {
 	id: 'pokefinder' | 'lsbuVrTour' | 'secureRent'

@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
-import '@/styles/global.css'
+import '@styles/global.css'
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 
-import { AppBackground } from '@/components/app-background'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
-import { I18nProvider, useI18n } from '@/lib/i18n'
-import { defaultLocale, validateRootSearch } from '@/lib/locale'
-import { useTranslations } from '@/lib/messages'
-import { createRootHead } from '@/lib/metadata'
-import { getTheme } from '@/lib/theme'
+import { AppBackground } from '@components/app-background'
+import { SiteFooter } from '@components/site-footer'
+import { SiteHeader } from '@components/site-header'
+import { I18nProvider, useI18n } from '@lib/i18n'
+import { defaultLocale, validateRootSearch } from '@lib/locale'
+import { useTranslations } from '@lib/messages'
+import { createRootHead } from '@lib/metadata'
+import { getTheme } from '@lib/theme'
 
 export const Route = createRootRoute({
 	validateSearch: validateRootSearch,

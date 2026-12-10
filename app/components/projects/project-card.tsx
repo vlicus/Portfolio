@@ -1,7 +1,7 @@
 import { ArrowUpRight, Code2 } from 'lucide-react'
 
-import Render from '@/components/ui/render'
-import type { ProjectItem } from '@/lib/projects'
+import Render from '@components/ui/render'
+import type { ProjectItem } from '@lib/projects'
 
 type ProjectCardProps = Readonly<{
 	project: ProjectItem

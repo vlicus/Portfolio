@@ -1,7 +1,7 @@
 import { useEffect, useState, type PointerEvent } from 'react'
-import { avatarImage } from '@/lib/assets'
-import { HOME_HERO_TYPING } from '@/lib/constants'
-import { useTranslations } from '@/lib/messages'
+import { avatarImage } from '@lib/assets'
+import { HOME_HERO_TYPING } from '@lib/constants'
+import { useTranslations } from '@lib/messages'
 
 export function HomeHero() {
 	const { hero } = useTranslations().home

@@ -1,8 +1,8 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { useRouter, useRouterState } from '@tanstack/react-router'
 
-import type { RootSearch } from '@/lib/locale'
-import { getLocaleFromSearch, localeOptions, type Locale, type LocaleOption } from '@/lib/locale'
+import type { RootSearch } from '@lib/locale'
+import { getLocaleFromSearch, localeOptions, type Locale, type LocaleOption } from '@lib/locale'
 
 type I18nContextValue = {
 	locale: Locale

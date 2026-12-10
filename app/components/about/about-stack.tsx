@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { useTranslations } from '@/lib/messages'
-import { aiTools, portfolioRepoUrl } from '@/lib/site'
-import { cn } from '@/lib/utils'
+import { useTranslations } from '@lib/messages'
+import { aiTools, portfolioRepoUrl } from '@lib/site'
+import { cn } from '@lib/utils'
 
 type PillListProps = {
 	items: readonly string[]

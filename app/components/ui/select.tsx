@@ -18,7 +18,7 @@ import {
 } from '@radix-ui/react-select'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@lib/utils'
 
 function Select(context: ComponentProps<typeof Root>) {
 	return <Root data-slot='select' {...context} />

@@ -1,6 +1,6 @@
 // shortcut: about illustration hidden for now, restore this import with the image block below
-// import { aboutImage } from '@/lib/assets'
-import { useTranslations } from '@/lib/messages'
+// import { aboutImage } from '@lib/assets'
+import { useTranslations } from '@lib/messages'
 
 export function AboutHero() {
 	const { about } = useTranslations()

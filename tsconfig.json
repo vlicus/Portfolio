@@ -14,7 +14,11 @@
 		"forceConsistentCasingInFileNames": true,
 		"types": ["vite/client"],
 		"paths": {
-			"@/*": ["./app/*"]
+			"@assets/*": ["./app/assets/*"],
+			"@components/*": ["./app/components/*"],
+			"@lib/*": ["./app/lib/*"],
+			"@messages/*": ["./app/messages/*"],
+			"@styles/*": ["./app/styles/*"]
 		}
 	},
 	"include": ["vite.config.ts", "app/**/*.ts", "app/**/*.tsx", "app/**/*.d.ts"],
