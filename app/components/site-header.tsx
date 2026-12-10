@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Code2, FileText, FolderKanban, Home, Languages, Menu, User, X } from 'lucide-react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@/lib/constants'
+import { SITE_HEADER_HIDE_OFFSET_PX, SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@/lib/constants'
 import { useI18n } from '@/lib/i18n'
 import { normalizeLocale } from '@/lib/locale'
 import { useTranslations } from '@/lib/messages'
@@ -37,14 +37,20 @@ export function SiteHeader() {
 	const { closeMenuLabel, languageLabel, /* logoAlt, */ mobileNavLabel, openMenuLabel, primaryNavLabel, sourceLabel } = header
 	const [isOpen, setIsOpen] = useState(false)
 	const [isScrolled, setIsScrolled] = useState(false)
+	const [isHidden, setIsHidden] = useState(false)
+	const lastScrollY = useRef(0)
 
 	useEffect(() => {
 		const handleScroll = () => {
-			setIsScrolled(window.scrollY >= SITE_HEADER_SCROLL_OFFSET_PX)
+			const scrollY = window.scrollY
+
+			setIsScrolled(scrollY >= SITE_HEADER_SCROLL_OFFSET_PX)
+			setIsHidden(scrollY > lastScrollY.current && scrollY > SITE_HEADER_HIDE_OFFSET_PX)
+			lastScrollY.current = scrollY
 		}
 
 		handleScroll()
-		window.addEventListener('scroll', handleScroll)
+		window.addEventListener('scroll', handleScroll, { passive: true })
 
 		return () => window.removeEventListener('scroll', handleScroll)
 	}, [])
@@ -90,19 +96,25 @@ export function SiteHeader() {
 	}
 
 	return (
-		<header className='sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4'>
+		<header
+			className={cn(
+				// focus-within keeps the bar reachable by keyboard while it is scrolled away
+				'sticky top-0 z-50 px-3 pt-3 transition duration-300 focus-within:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pt-4',
+				isHidden && !isOpen && '-translate-y-full'
+			)}>
 			<div
 				className={cn(
 					'relative mx-auto flex w-full max-w-6xl flex-col rounded-3xl border border-white/10 bg-stone-950/75 px-3 py-2.5 shadow-lg shadow-black/20 backdrop-blur transition sm:px-6 sm:py-3',
 					isScrolled && 'border-cyan-300/15 bg-stone-950/90 shadow-2xl shadow-cyan-950/10'
 				)}>
 				<div className='flex items-center justify-between gap-4'>
-					<Link className='flex min-w-0 items-center gap-2 sm:gap-3' onClick={() => setIsOpen(false)} search={localizedSearch} to='/'>
+					<Link className='group flex min-w-0 items-baseline gap-2' onClick={() => setIsOpen(false)} search={localizedSearch} to='/'>
 						{/* <img alt={logoAlt} className='h-9 w-9 rounded-full border border-white/10 bg-white/5 object-contain p-1 sm:h-10 sm:w-10' src={logoImage} /> */}
-						<div className='min-w-0'>
-							<p className='truncate text-sm font-semibold tracking-wide text-white'>{name}</p>
-							<p className='hidden text-xs uppercase tracking-[0.25em] text-stone-400 sm:block'>{siteLabel}</p>
-						</div>
+						<span className='truncate text-base font-semibold tracking-tight text-white'>{name}</span>
+						<span aria-hidden className='hidden text-cyan-300/70 sm:inline'>
+							/
+						</span>
+						<span className='hidden font-mono text-xs lowercase text-stone-400 transition group-hover:text-cyan-200 sm:inline'>{siteLabel}</span>
 					</Link>
 
 					<nav aria-label={primaryNavLabel} className='hidden items-center gap-2 md:flex'>

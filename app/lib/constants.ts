@@ -33,6 +33,7 @@ export const HOME_HERO_PARTICLE_STREAKS = [
 ] as const
 
 export const SITE_HEADER_SCROLL_OFFSET_PX = 20
+export const SITE_HEADER_HIDE_OFFSET_PX = 80
 
 export const SITE_NAV_ITEMS = [
 	{ labelKey: 'home', basePath: '/' },

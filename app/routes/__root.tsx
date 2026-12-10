@@ -45,7 +45,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 					className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-cyan-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950'>
 					{messages.site.skipToContentLabel}
 				</a>
-				<div className='relative isolate min-h-screen overflow-x-hidden'>
+				<div className='relative isolate min-h-screen overflow-x-clip'>
 					<AppBackground />
 					<SiteHeader />
 					{children}
