@@ -14,9 +14,9 @@ import { getTheme } from '@lib/theme'
 export const Route = createRootRoute({
 	validateSearch: validateRootSearch,
 	loader: () => ({ theme: getTheme() }),
-	head: ({ match }) => {
+	head: ({ match, loaderData }) => {
 		const { lang } = match.search
-		return createRootHead(lang ?? defaultLocale)
+		return createRootHead(lang ?? defaultLocale, loaderData?.theme)
 	},
 	notFoundComponent: NotFoundPage,
 	component: RootComponent
