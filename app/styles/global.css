@@ -133,6 +133,25 @@
 	}
 }
 
+/* One scanner pass that fades out, for elements that open rather than hover. */
+@utility app-scan-once {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: app-scan-once 0.9s ease-out both;
+	}
+}
+
+@keyframes app-scan-once {
+	from {
+		opacity: 1;
+		translate: 0 -100%;
+	}
+
+	to {
+		opacity: 0;
+		translate: 0 500%;
+	}
+}
+
 @utility portrait-glitch-sweep {
 	@media (prefers-reduced-motion: no-preference) {
 		animation: portrait-glitch-sweep 2.2s linear infinite;

@@ -73,6 +73,7 @@
 	"about": {
 		"eyebrow": "About",
 		"title": "What I bring beyond the interface",
+		"paragraphTitles": ["Core focus", "Experience", "How I work", "Collaboration"],
 		"paragraphs": [
 			"Frontend development is my core focus, with React and TypeScript at the center. I also work with API integrations, Postman, and foundational SQL and MongoDB knowledge when a feature crosses the frontend boundary",
 			"With early-career professional experience, I contribute across implementation, UX refinement, testing, documentation, and support while keeping the product and its users in view",
