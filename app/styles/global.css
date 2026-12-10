@@ -84,6 +84,23 @@
 	animation: ambient-pulse 14s ease-in-out infinite;
 }
 
+/* Decorative depth: background layers drift at their own rate over the first 2000px of scroll. Browsers without scroll timelines keep them still. */
+@utility app-scroll-drift {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		@media (prefers-reduced-motion: no-preference) {
+			animation: app-scroll-drift linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0px 2000px;
+		}
+	}
+}
+
+@keyframes app-scroll-drift {
+	to {
+		translate: 0 var(--scroll-drift, 0px);
+	}
+}
+
 /* Motion is opt-in: with reduced motion the hover keeps only the static tint and scanlines. */
 @utility portrait-glitch-a {
 	@media (prefers-reduced-motion: no-preference) {
