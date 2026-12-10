@@ -41,8 +41,7 @@
 		"sourceLabel": "Codi",
 		"languageLabel": "Idioma",
 		"themeLabel": "Canviar el tema",
-		"openMenuLabel": "Obrir el menú de navegació",
-		"closeMenuLabel": "Tancar el menú de navegació"
+		"resumeLabel": "Descarregar el CV"
 	},
 	"footer": {
 		"credit": "Dissenyat i desenvolupat per Samuel Cobas",

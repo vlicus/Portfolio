@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Code2, FileText, FolderKanban, Home, Languages, Moon, Sun, User } from 'lucide-react'
+import { Code2, Download, FileText, FolderKanban, Home, Languages, Moon, Sun, User } from 'lucide-react'
 import { Link, useLoaderData, useRouter, useRouterState } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { cvImage, resumeFile } from '@/lib/assets'
 import { SITE_HEADER_HIDE_OFFSET_PX, SITE_HEADER_SCROLL_OFFSET_PX, SITE_NAV_ITEMS } from '@/lib/constants'
 import { useI18n } from '@/lib/i18n'
 import { normalizeLocale } from '@/lib/locale'
@@ -34,7 +36,7 @@ export function SiteHeader() {
 		label: nav.items[item.labelKey],
 		icon: navIcons[item.labelKey]
 	}))
-	const { languageLabel, /* logoAlt, */ mobileLabel, primaryLabel, sourceLabel, themeLabel } = nav
+	const { languageLabel, /* logoAlt, */ mobileLabel, primaryLabel, resumeLabel, sourceLabel, themeLabel } = nav
 	const { theme } = useLoaderData({ from: '__root__' })
 	const router = useRouter()
 	const [isScrolled, setIsScrolled] = useState(false)
@@ -102,7 +104,7 @@ export function SiteHeader() {
 			<Button asChild size='sm' variant='outline' className='border-cyan-300/15 bg-white/5 text-white hover:bg-white/10 hover:text-white'>
 				<a href={portfolioRepoUrl} rel='noopener noreferrer' target='_blank'>
 					<Code2 className='size-4' />
-					<span className='max-md:sr-only'>{sourceLabel}</span>
+					<span className='max-xl:sr-only'>{sourceLabel}</span>
 				</a>
 			</Button>
 		</>
@@ -118,12 +120,12 @@ export function SiteHeader() {
 			<header
 				className={cn(
 					// Keyboard focus brings the bar back while it is scrolled away; focus left behind by a mouse click must not, or it never hides again
-					'sticky top-0 z-50 px-3 pt-3 transition duration-300 has-focus-visible:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pt-4',
+					'sticky top-0 z-50 px-3 pt-3 transition duration-300 has-focus-visible:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pt-4 lg:px-10',
 					isHidden && '-translate-y-full'
 				)}>
-				{/* The empty first column keeps the main pill centred until the utilities pill needs the room */}
-				<div className='mx-auto w-full max-w-6xl md:grid md:max-w-384 md:grid-cols-[1fr_auto_1fr] md:gap-3'>
-					<div className={cn(pillClassName, 'relative flex flex-col px-3 py-2.5 sm:px-6 sm:py-3 md:col-start-2')}>
+				{/* From lg up the padding and width match Page, so the pills line up with the content edges */}
+				<div className='mx-auto w-full max-w-6xl lg:flex lg:max-w-268 lg:justify-between lg:gap-3'>
+					<div className={cn(pillClassName, 'relative flex flex-col px-3 py-2.5 sm:px-6 sm:py-3')}>
 						<div
 							aria-hidden
 							className={cn(
@@ -131,7 +133,7 @@ export function SiteHeader() {
 								isScrolled && 'opacity-100'
 							)}
 						/>
-						<div className='flex items-center justify-between gap-4 md:gap-6'>
+						<div className='flex items-center justify-between gap-4 lg:gap-6'>
 							<Link className='group flex min-w-0 items-baseline gap-2' search={localizedSearch} to='/'>
 								{/* <img alt={logoAlt} className='h-9 w-9 rounded-full border border-white/10 bg-white/5 object-contain p-1 sm:h-10 sm:w-10' src={logoImage} /> */}
 								<span className='truncate text-base font-semibold tracking-tight text-white'>{name}</span>
@@ -141,7 +143,7 @@ export function SiteHeader() {
 								<span className='hidden font-mono text-xs lowercase text-stone-400 transition group-hover:text-cyan-200 sm:inline'>{common.siteLabel}</span>
 							</Link>
 
-							<nav aria-label={primaryLabel} className='hidden items-center gap-2 md:flex'>
+							<nav aria-label={primaryLabel} className='hidden items-center gap-2 lg:flex'>
 								{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
 									const isActive = basePath === itemBasePath
 
@@ -163,11 +165,30 @@ export function SiteHeader() {
 								})}
 							</nav>
 
-							<div className='flex shrink-0 items-center gap-1 md:hidden'>{utilities}</div>
+							<div className='flex shrink-0 items-center gap-1 lg:hidden'>{utilities}</div>
 						</div>
 					</div>
 
-					<div className={cn(pillClassName, 'hidden items-center gap-2 justify-self-end px-3 py-2 md:flex')}>{utilities}</div>
+					<Tooltip delayDuration={150}>
+						<TooltipTrigger asChild>
+							<a
+								aria-label={resumeLabel}
+								className={cn(
+									pillClassName,
+									'hidden size-11 shrink-0 items-center justify-center self-center rounded-full text-cyan-200 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:text-cyan-100 lg:flex'
+								)}
+								download
+								href={resumeFile}>
+								<Download className='size-4' />
+							</a>
+						</TooltipTrigger>
+						<TooltipContent className='w-56 rounded-2xl border-cyan-300/20 p-1.5'>
+							{/* Decorative: the link is already named by its aria-label */}
+							<img alt='' className='aspect-210/297 w-full rounded-xl bg-white object-contain' src={cvImage} />
+						</TooltipContent>
+					</Tooltip>
+
+					<div className={cn(pillClassName, 'hidden items-center gap-2 px-3 py-2 lg:flex')}>{utilities}</div>
 				</div>
 			</header>
 
@@ -176,7 +197,7 @@ export function SiteHeader() {
 				aria-label={mobileLabel}
 				className={cn(
 					pillClassName,
-					'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 gap-1 bg-slate-950/85 p-1.5 md:hidden'
+					'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 gap-1 bg-slate-950/85 p-1.5 lg:hidden'
 				)}>
 				{navigationItems.map(({ basePath: itemBasePath, label, icon: Icon }) => {
 					const isActive = basePath === itemBasePath
@@ -197,6 +218,13 @@ export function SiteHeader() {
 						</Link>
 					)
 				})}
+				<a
+					className='flex min-w-16 flex-col items-center gap-1 rounded-2xl border border-transparent px-3 py-2 text-[0.6875rem] font-medium whitespace-nowrap text-stone-300 transition duration-200 hover:bg-cyan-300/10 hover:text-white'
+					download
+					href={resumeFile}>
+					<Download className='size-5' />
+					{resumeLabel}
+				</a>
 			</nav>
 		</>
 	)
