@@ -1,5 +1,5 @@
-import { ParticleField } from '@/components/particle-field'
-import { APP_BACKGROUND_BEAMS, APP_BACKGROUND_GLOWS, APP_BACKGROUND_NODES, APP_BACKGROUND_STREAKS } from '@/lib/constants'
+import { ParticleField } from '@components/particle-field'
+import { APP_BACKGROUND_BEAMS, APP_BACKGROUND_GLOWS, APP_BACKGROUND_NODES, APP_BACKGROUND_STREAKS } from '@lib/constants'
 
 export function AppBackground() {
 	return (

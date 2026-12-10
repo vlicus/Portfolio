@@ -1,9 +1,9 @@
-import en from '@/messages/en.json'
-import ca from '@/messages/ca.json'
-import es from '@/messages/es.json'
+import en from '@messages/en.json'
+import ca from '@messages/ca.json'
+import es from '@messages/es.json'
 
-import { useI18n } from '@/lib/i18n'
-import type { Locale } from '@/lib/locale'
+import { useI18n } from '@lib/i18n'
+import type { Locale } from '@lib/locale'
 
 const messageCatalogs = {
 	en,

@@ -26,7 +26,7 @@ Single-app personal portfolio: TanStack Start (Vite), React 19 with React Compil
 - `app/messages/{en,ca,es}.json`: translations
 - `app/assets/`: imported assets. `app/styles/global.css`: the only global stylesheet.
 - `src/Assets` and `legacy/` are leftovers from the old CRA app: don't import from them or add to them.
-- Import with the `@/*` alias (maps to `app/`).
+- Import with the per-folder aliases `@components`, `@lib`, `@assets`, `@messages` and `@styles` (each maps to its folder in `app/`). There is no `@/` alias.
 
 ## Conventions
 

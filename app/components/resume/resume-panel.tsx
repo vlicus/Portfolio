@@ -1,6 +1,6 @@
-import { resumeFile, cvImage } from '@/lib/assets'
-import { useTranslations } from '@/lib/messages'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { resumeFile, cvImage } from '@lib/assets'
+import { useTranslations } from '@lib/messages'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
 export function ResumePanel() {
 	const { resume } = useTranslations()

@@ -1,6 +1,6 @@
-import { localizePath, type Locale } from '@/lib/locale'
-import { getMessages } from '@/lib/messages'
-import { name, siteUrl } from '@/lib/site'
+import { localizePath, type Locale } from '@lib/locale'
+import { getMessages } from '@lib/messages'
+import { name, siteUrl } from '@lib/site'
 
 export type PageKey = 'home' | 'about' | 'projects' | 'resume'
 

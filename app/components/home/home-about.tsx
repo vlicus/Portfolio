@@ -1,5 +1,5 @@
-import { useTranslations } from '@/lib/messages'
-import { socialLinks } from '@/lib/site'
+import { useTranslations } from '@lib/messages'
+import { socialLinks } from '@lib/site'
 
 export function HomeAbout() {
 	const { common, home } = useTranslations()

@@ -10,9 +10,8 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
 	resolve: {
-		alias: {
-			'@': path.resolve(rootDir, './app')
-		}
+		// One alias per app folder (@components, @lib, ...); keep the list in step with tsconfig paths
+		alias: Object.fromEntries(['assets', 'components', 'lib', 'messages', 'styles'].map(dir => [`@${dir}`, path.resolve(rootDir, 'app', dir)]))
 	},
 	server: {
 		port: 3002

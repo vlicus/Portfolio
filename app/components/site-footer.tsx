@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react'
-import { useTranslations } from '@/lib/messages'
-import { contactEmail, footerLinks } from '@/lib/site'
+import { useTranslations } from '@lib/messages'
+import { contactEmail, footerLinks } from '@lib/site'
 
 export function SiteFooter() {
 	const { common, footer } = useTranslations()

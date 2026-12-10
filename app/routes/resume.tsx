@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Page } from '@/components/page-shell'
-import { ResumePanel } from '@/components/resume/resume-panel'
-import { defaultLocale, validateRootSearch } from '@/lib/locale'
-import { createPageHead } from '@/lib/metadata'
+import { Page } from '@components/page-shell'
+import { ResumePanel } from '@components/resume/resume-panel'
+import { defaultLocale, validateRootSearch } from '@lib/locale'
+import { createPageHead } from '@lib/metadata'
 
 export const Route = createFileRoute('/resume')({
 	validateSearch: validateRootSearch,

@@ -1,7 +1,7 @@
 import { ComponentProps } from 'react'
 import { Provider, Root, Trigger, Portal, Content } from '@radix-ui/react-tooltip'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@lib/utils'
 
 type ProviderProps = ComponentProps<typeof Provider>
 type RootProps = ComponentProps<typeof Root>

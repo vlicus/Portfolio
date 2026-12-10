@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomeAbout } from '@/components/home/home-about'
-import { HomeHero } from '@/components/home/home-hero'
-import { Page } from '@/components/page-shell'
-import { defaultLocale, validateRootSearch } from '@/lib/locale'
-import { createPageHead } from '@/lib/metadata'
+import { HomeAbout } from '@components/home/home-about'
+import { HomeHero } from '@components/home/home-hero'
+import { Page } from '@components/page-shell'
+import { defaultLocale, validateRootSearch } from '@lib/locale'
+import { createPageHead } from '@lib/metadata'
 
 export const Route = createFileRoute('/')({
 	validateSearch: validateRootSearch,
