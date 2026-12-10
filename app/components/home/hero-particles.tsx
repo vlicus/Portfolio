@@ -40,7 +40,7 @@ export function HeroParticles() {
 						className='hero-particle-glow block rounded-full border border-cyan-200/30 bg-cyan-200/20 shadow-[0_0_18px_rgba(103,232,249,0.25)]'
 						style={particle.glowStyle}
 					/>
-					<span className='absolute left-1/2 top-1/2 h-10 w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-cyan-200/0 via-cyan-200/20 to-cyan-200/0' />
+					<span className='absolute left-1/2 top-1/2 h-10 w-px -translate-x-1/2 -translate-y-1/2 bg-linear-to-b from-cyan-200/0 via-cyan-200/20 to-cyan-200/0' />
 				</div>
 			))}
 			{particleStreaks.map(streak => (

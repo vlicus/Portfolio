@@ -12,7 +12,10 @@ import { createRootHead } from '@/lib/metadata'
 
 export const Route = createRootRoute({
 	validateSearch: validateRootSearch,
-	head: () => createRootHead(defaultLocale),
+	head: ({ match }) => {
+		const { lang } = match.search
+		return createRootHead(lang ?? defaultLocale)
+	},
 	notFoundComponent: NotFoundPage,
 	component: RootComponent
 })
@@ -39,7 +42,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 			<body className='min-h-screen bg-transparent text-stone-100 antialiased'>
 				<a
 					href='#main-content'
-					className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cyan-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950'>
+					className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-cyan-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950'>
 					{messages.site.skipToContentLabel}
 				</a>
 				<div className='relative isolate min-h-screen overflow-x-hidden'>

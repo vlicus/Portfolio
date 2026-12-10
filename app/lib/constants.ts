@@ -21,12 +21,12 @@ export const HOME_HERO_PARTICLES = [
 
 export const HOME_HERO_PARTICLE_STREAKS = [
 	{
-		className: 'hero-particle-drift absolute left-[14%] top-[52%] hidden h-px w-28 bg-gradient-to-r from-cyan-300/0 via-cyan-300/18 to-cyan-300/0 sm:block',
+		className: 'hero-particle-drift absolute left-[14%] top-[52%] hidden h-px w-28 bg-linear-to-r from-cyan-300/0 via-cyan-300/18 to-cyan-300/0 sm:block',
 		delay: '0.4s',
 		duration: '18s'
 	},
 	{
-		className: 'hero-particle-drift absolute right-[8%] top-[38%] hidden h-px w-24 bg-gradient-to-r from-sky-300/0 via-sky-300/16 to-sky-300/0 lg:block',
+		className: 'hero-particle-drift absolute right-[8%] top-[38%] hidden h-px w-24 bg-linear-to-r from-sky-300/0 via-sky-300/16 to-sky-300/0 lg:block',
 		delay: '1.4s',
 		duration: '20s'
 	}
@@ -60,7 +60,7 @@ export const APP_BACKGROUND_GLOWS = [
 		background: 'rgba(56, 189, 248, 0.1)',
 		delay: '1.8s',
 		duration: '28s',
-		className: 'right-[-10rem]'
+		className: '-right-40'
 	},
 	{
 		key: 'bottom-white',
