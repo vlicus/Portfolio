@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Camera, Code2, type LucideIcon } from 'lucide-react'
+import { BriefcaseBusiness, Code2, type LucideIcon } from 'lucide-react'
 
 export type SocialLink = {
 	label: string
@@ -48,8 +48,5 @@ export const toolStack = [
 
 export const socialLinks: SocialLink[] = [
 	{ label: 'GitHub', href: 'https://github.com/vlicus', icon: Code2 },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/samuel-cobas/', icon: BriefcaseBusiness },
-	{ label: 'Instagram', href: 'https://www.instagram.com/vlicus93/', icon: Camera }
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/samuel-cobas/', icon: BriefcaseBusiness }
 ]
-
-export const footerLinks: SocialLink[] = socialLinks.filter(link => link.label !== 'Instagram')

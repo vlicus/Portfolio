@@ -27,7 +27,6 @@ export function HomeHero() {
 						maskImage: 'radial-gradient(circle at center, black, transparent 84%)'
 					}}
 				/>
-				<div className='absolute  pointer-events-none' />
 			</div>
 
 			<div className='space-y-6 sm:space-y-8'>
