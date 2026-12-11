@@ -10,6 +10,7 @@ import { defaultLocale, localeSearch, validateRootSearch } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
 import { createRootHead } from '@lib/metadata'
 import { getTheme } from '@lib/theme'
+import { cn } from '@lib/utils'
 
 export const Route = createRootRoute({
 	validateSearch: validateRootSearch,
@@ -93,11 +94,11 @@ function NotFoundPageContent() {
 					].map(({ to, label }) => (
 						<Link
 							key={to}
-							className={
-								to === '/'
-									? 'rounded-full bg-cyan-400 px-5 py-2 text-sm font-semibold text-stone-950 transition hover:bg-cyan-300'
-									: 'rounded-full border border-stone-700 px-5 py-2 text-sm font-semibold text-stone-100 transition hover:border-stone-500 hover:bg-stone-900'
-							}
+							className={cn(
+								'rounded-full px-5 py-2 text-sm font-semibold transition',
+								to === '/' && 'bg-cyan-400 text-stone-950 hover:bg-cyan-300',
+								to !== '/' && 'border border-stone-700 text-stone-100 hover:border-stone-500 hover:bg-stone-900'
+							)}
 							search={localizedSearch}
 							to={to}>
 							{label}
