@@ -102,7 +102,8 @@
 			"source": "Codi",
 			"liveDemo": "Demo en viu",
 			"sourceAriaSuffix": "codi font (s’obre en una pestanya nova)",
-			"liveDemoAriaSuffix": "demo en viu (s’obre en una pestanya nova)"
+			"liveDemoAriaSuffix": "demo en viu (s’obre en una pestanya nova)",
+			"role": "Rol"
 		},
 		"experience": {
 			"eyebrow": "Experiència",
@@ -121,6 +122,12 @@
 			"pokefinder": "Una aplicació web en JavaScript que carrega dades de Pokemon des de la PokeAPI, permet una cerca ràpida i mostra perfils detallats amb estadístiques i imatges",
 			"lsbuVrTour": "Una experiència de campus al navegador construïda amb A-Frame i WebXR, pensada perquè els usuaris explorin espais universitaris amb escenes immersives de 360 graus",
 			"secureRent": "Una plataforma full-stack de lloguer que connecta propietaris i inquilins mitjançant autenticació, gestió d’anuncis, senyals de confiança i fluxos d’administració"
+		},
+		"roles": {
+			"portfolio": "Projecte individual: disseny, desenvolupament i desplegament",
+			"pokefinder": "Projecte en equip. Em vaig encarregar de la integració amb la PokeAPI, de normalitzar les dades i de polir el frontend",
+			"lsbuVrTour": "Projecte en equip. Responsable de tot el desenvolupament i de la implementació tècnica, a més de la presentació del projecte",
+			"secureRent": "Projecte en equip. Vaig dissenyar el model de dades en MySQL i vaig construir l’API amb Express"
 		}
 	}
 }

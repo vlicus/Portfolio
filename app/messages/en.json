@@ -102,7 +102,8 @@
 			"source": "Source",
 			"liveDemo": "Live demo",
 			"sourceAriaSuffix": "source code (opens in a new tab)",
-			"liveDemoAriaSuffix": "live demo (opens in a new tab)"
+			"liveDemoAriaSuffix": "live demo (opens in a new tab)",
+			"role": "Role"
 		},
 		"experience": {
 			"eyebrow": "Experience",
@@ -121,6 +122,12 @@
 			"pokefinder": "A JavaScript web app that loads Pokemon data from the PokeAPI, supports fast search, and surfaces detailed profiles with stats and imagery",
 			"lsbuVrTour": "A browser-based campus experience built with A-Frame and WebXR, designed to let users explore university spaces through immersive 360 scenes",
 			"secureRent": "A full-stack rental platform connecting property owners and tenants through authentication, listing management, trust signals, and admin workflows"
+		},
+		"roles": {
+			"portfolio": "Solo project: design, development and deployment",
+			"pokefinder": "Team project. I handled the PokeAPI integration, data normalisation and frontend polish",
+			"lsbuVrTour": "Team project. I was responsible for all the development and technical implementation, and for presenting the project",
+			"secureRent": "Team project. I designed the MySQL data model and built the API with Express"
 		}
 	}
 }
