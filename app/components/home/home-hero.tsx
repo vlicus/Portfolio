@@ -40,19 +40,6 @@ export function HomeHero() {
 					))}
 				</div>
 
-				{/* <div className='flex flex-col gap-3 sm:flex-row'>
-					<Button asChild size='lg' className='w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200 sm:w-auto'>
-						<a href='#about'>
-							{hero.primaryCtaLabel}
-							<ArrowRight className='size-4' />
-						</a>
-					</Button>
-					<Button asChild size='lg' variant='outline' className='w-full border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white sm:w-auto'>
-						<a href={portfolioRepoUrl} rel='noopener noreferrer' target='_blank'>
-							{hero.secondaryCtaLabel}
-						</a>
-					</Button>
-				</div> */}
 			</div>
 
 			<div className='relative mx-auto w-full max-w-md gap-4 lg:-mt-6'>
