@@ -52,6 +52,8 @@ function ProjectsPage() {
 						project={{
 							title: project.title,
 							description: projects.descriptions[project.id],
+							role: projects.roles[project.id],
+							stack: project.stack,
 							image: project.image,
 							github: project.github,
 							demo: project.demo

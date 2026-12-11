@@ -11,11 +11,12 @@ type ProjectCardProps = Readonly<{
 		liveDemo: string
 		sourceAriaSuffix: string
 		liveDemoAriaSuffix: string
+		role: string
 	}
 }>
 
 export function ProjectCard(context: ProjectCardProps) {
-	const { title, description, github, image, demo } = context.project
+	const { title, description, role, stack, github, image, demo } = context.project
 	const { labels, number } = context
 
 	return (
@@ -35,7 +36,7 @@ export function ProjectCard(context: ProjectCardProps) {
 				{/* The mockups are square with empty margins: sized by height and centred on the laptop so it fills the stage at any card width */}
 				<img
 					alt={title}
-					className='absolute left-1/2 top-1/2 h-[162%] w-auto max-w-none -translate-x-1/2 -translate-y-[47%] transition duration-500 group-hover:scale-[1.04]'
+					className='absolute left-1/2 top-1/2 h-[162%] w-auto max-w-none -translate-x-1/2 translate-y-[-47%] transition duration-500 group-hover:scale-[1.04]'
 					decoding='async'
 					loading='lazy'
 					src={image}
@@ -59,6 +60,17 @@ export function ProjectCard(context: ProjectCardProps) {
 					</div>
 					<p className='text-base leading-7 text-stone-300'>{description}</p>
 				</div>
+				<div className='border-l border-cyan-300/30 pl-4'>
+					<p className='font-mono text-xs uppercase tracking-[0.2em] text-cyan-300'>{labels.role}</p>
+					<p className='mt-1 text-sm leading-6 text-stone-200'>{role}</p>
+				</div>
+				<ul className='flex flex-wrap gap-2'>
+					{stack.map(item => (
+						<li key={item} className='rounded-full border border-white/10 bg-black/20 px-3 py-1 text-xs text-stone-200 light:bg-black/5'>
+							{item}
+						</li>
+					))}
+				</ul>
 				<div className='mt-auto flex flex-wrap gap-2'>
 					<a
 						aria-label={`${title} ${labels.sourceAriaSuffix}`}
