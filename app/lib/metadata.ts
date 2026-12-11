@@ -30,6 +30,9 @@ export function getPageMetadataByPath(locale: Locale, path: string) {
 	return meta[key]
 }
 
+// The --background of each theme, for the browser chrome around the page
+export const themeColors = { dark: '#0d1014', light: '#ffffff' }
+
 export function createRootHead(locale: Locale, theme?: Theme) {
 	const rootMeta = getRootMetadata(locale)
 
@@ -37,7 +40,7 @@ export function createRootHead(locale: Locale, theme?: Theme) {
 		meta: [
 			{ charSet: 'utf-8' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
-			{ name: 'theme-color', content: '#000000' },
+			{ name: 'theme-color', content: themeColors[theme ?? 'dark'] },
 			{ title: rootMeta.siteTitle },
 			{ name: 'keywords', content: rootMeta.siteKeywords },
 			{ name: 'author', content: name },
