@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Code2, Download, FileText, FolderKanban, Home, Languages, Moon, Sun, User } from 'lucide-react'
+import { Code2, Download, FolderKanban, Home, Languages, Moon, Sun, User } from 'lucide-react'
 import { Link, useLoaderData, useRouter, useRouterState } from '@tanstack/react-router'
 import { BrandMark } from '@components/brand-mark'
 import { Button } from '@components/ui/button'
@@ -16,8 +16,7 @@ import { cn } from '@lib/utils'
 const navIcons = {
 	home: Home,
 	about: User,
-	projects: FolderKanban,
-	resume: FileText
+	projects: FolderKanban
 } as const
 
 export function SiteHeader() {
