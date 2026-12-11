@@ -35,7 +35,7 @@ export function SiteHeader() {
 		label: nav.items[item.labelKey],
 		icon: navIcons[item.labelKey]
 	}))
-	const { languageLabel, mobileLabel, primaryLabel, resumeLabel, sourceLabel, themeLabel } = nav
+	const { languageLabel, mobileLabel, primaryLabel, resumeLabel, resumeShortLabel, sourceLabel, themeLabel } = nav
 	const { theme } = useLoaderData({ from: '__root__' })
 	const router = useRouter()
 	const [isScrolled, setIsScrolled] = useState(false)
@@ -219,11 +219,13 @@ export function SiteHeader() {
 						</Link>
 					)
 				})}
+				{/* Short visible label: the full one does not fit beside the nav links on a 320 px screen */}
 				<a
+					aria-label={resumeLabel}
 					className='flex min-w-16 flex-col items-center gap-1 rounded-2xl border border-transparent px-3 py-2 text-[0.6875rem] font-medium whitespace-nowrap text-stone-300 transition duration-200 hover:bg-cyan-300/10 hover:text-white'
 					href={resumeUrl}>
 					<Download className='size-5' />
-					{resumeLabel}
+					{resumeShortLabel}
 				</a>
 			</nav>
 		</>
