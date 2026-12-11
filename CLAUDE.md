@@ -11,6 +11,14 @@ Single-app personal portfolio: TanStack Start (Vite), React 19 with React Compil
 - "Hide" means comment the code out in place with a `shortcut:` note, never delete it.
 - "Commit" includes my pending changes too, not only yours.
 
+## Branches
+
+- Every task gets its own branch, created from an up-to-date `main`. Never work directly on `main`.
+- Name it in lowercase with hyphens and a type prefix: `feat/`, `fix/`, `chore/` or `docs/` (for example `feat/sitemap`, `fix/light-theme`).
+- If a request is unrelated to the current branch, create another branch before touching anything.
+- `main` receives a branch through an explicit merge (`--no-ff`), and only when I ask.
+- Delete the branch, locally and on GitHub, once it is merged.
+
 ## Commands
 
 - `pnpm dev` (port 3002), `pnpm build`, `pnpm start`
