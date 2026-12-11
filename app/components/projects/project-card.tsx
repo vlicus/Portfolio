@@ -5,6 +5,7 @@ import type { ProjectItem } from '@lib/projects'
 
 type ProjectCardProps = Readonly<{
 	project: ProjectItem
+	number: string
 	labels: {
 		source: string
 		liveDemo: string
@@ -15,20 +16,30 @@ type ProjectCardProps = Readonly<{
 
 export function ProjectCard(context: ProjectCardProps) {
 	const { title, description, github, image, demo } = context.project
-	const { labels } = context
+	const { labels, number } = context
 
 	return (
 		<article className='app-panel group relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-2xl hover:shadow-slate-950/50'>
-			<div className='relative overflow-hidden'>
+			<div className='relative isolate h-48 overflow-hidden border-b border-cyan-300/10 sm:h-64'>
+				<div
+					aria-hidden
+					className='absolute inset-0 -z-10 opacity-15'
+					style={{
+						backgroundImage:
+							'linear-gradient(90deg, var(--color-cyan-300) 1px, transparent 1px), linear-gradient(0deg, var(--color-cyan-300) 1px, transparent 1px)',
+						backgroundSize: '26px 26px',
+						maskImage: 'radial-gradient(circle at center, black, transparent 75%)'
+					}}
+				/>
+				<div aria-hidden className='absolute left-1/2 top-1/2 -z-10 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/15 blur-3xl' />
+				{/* The mockups are square with empty margins: sized by height and centred on the laptop so it fills the stage at any card width */}
 				<img
 					alt={title}
-					className='pt-5 aspect-16/10 w-full object-cover transition duration-500 group-hover:scale-[1.04]'
+					className='absolute left-1/2 top-1/2 h-[162%] w-auto max-w-none -translate-x-1/2 -translate-y-[47%] transition duration-500 group-hover:scale-[1.04]'
 					decoding='async'
 					loading='lazy'
 					src={image}
 				/>
-				<div className='absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-slate-950/70 to-transparent' />
-				<div className='absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_35%,transparent_70%,rgba(255,255,255,0.04))]' />
 				<div
 					aria-hidden
 					className='absolute left-3 top-3 size-6 rounded-tl-lg border-l-2 border-t-2 border-cyan-300 opacity-0 transition duration-300 group-hover:opacity-100'
@@ -38,11 +49,15 @@ export function ProjectCard(context: ProjectCardProps) {
 					className='absolute bottom-3 right-3 size-6 rounded-br-lg border-b-2 border-r-2 border-cyan-300 opacity-0 transition duration-300 group-hover:opacity-100'
 				/>
 			</div>
-			<div className='flex flex-1 flex-col gap-4 p-5 sm:p-6'>
-				<div aria-hidden className='h-px w-14 bg-linear-to-r from-cyan-300/70 to-transparent' />
-				<div className='space-y-2'>
-					<h2 className='text-xl font-semibold text-white sm:text-2xl'>{title}</h2>
-					<p className='line-clamp-3 text-sm leading-6 text-stone-300'>{description}</p>
+			<div className='flex flex-1 flex-col gap-5 p-6 sm:p-8'>
+				<div className='space-y-3'>
+					<div className='flex items-baseline gap-4'>
+						<span aria-hidden className='font-mono text-sm text-cyan-300/50 transition-colors group-hover:text-cyan-300'>
+							{number}
+						</span>
+						<h2 className='text-xl font-semibold text-white sm:text-2xl'>{title}</h2>
+					</div>
+					<p className='text-base leading-7 text-stone-300'>{description}</p>
 				</div>
 				<div className='mt-auto flex flex-wrap gap-2'>
 					<a
