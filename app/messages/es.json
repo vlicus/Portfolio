@@ -58,11 +58,7 @@
 			"portraitAlt": "Retrato de Samuel Cobas"
 		},
 		"about": {
-			"eyebrow": "En resumen",
-			"title": "Desarrollo frontend con visión de producto y foco en una entrega fiable",
-			"paragraphs": [
-				"Construyo interfaces claras y mantenibles con React y TypeScript, teniendo presentes las necesidades de las personas usuarias, la calidad y el flujo completo del producto"
-			]
+			"caseLinkLabel": "Ver el caso completo"
 		}
 	},
 	"about": {
@@ -76,18 +72,6 @@
 			"Colaboro con diseño en mejoras de UX, con producto para definir el flujo más claro y con QA mediante pruebas directas en la aplicación. Cuando una funcionalidad no está clara, la reviso primero con diseño, después con el liderazgo técnico y finalmente con producto"
 		],
 		"illustrationAlt": "Ilustración para la sección sobre mí",
-		"experience": {
-			"eyebrow": "Experiencia",
-			"title": "Desarrollador Frontend · Wipass",
-			"period": "Sept. 2025 – actualidad · Híbrido, España",
-			"description": "Una plataforma SaaS B2B que los grupos hoteleros usan para comunicarse con sus huéspedes: campañas de email, páginas de bienvenida del Wi-Fi y formularios",
-			"highlights": [
-				"Construí la primera versión del editor de campañas de email por bloques con dnd-kit, TipTap y TanStack Form, que incluye plantillas, envío programado, segmentación de audiencias y emails de prueba. Un solo cliente envía sus campañas a cientos de miles de destinatarios",
-				"Rehíce el área de ajustes (perfil, organización, propiedades, recursos de marca y remitentes) y la traduje a tres idiomas con next-intl",
-				"Trabajé en los constructores visuales de páginas de bienvenida y de formularios de varios pasos, incluido el editor de flujos con ramificaciones, hecho con React Flow",
-				"Trabajo directamente con los equipos de los clientes: implemento sus peticiones y corrijo las incidencias que detectan en producción"
-			]
-		},
 		"stack": {
 			"title": "Stack principal"
 		},
@@ -119,6 +103,18 @@
 			"liveDemo": "Demo en vivo",
 			"sourceAriaSuffix": "código fuente (se abre en una pestaña nueva)",
 			"liveDemoAriaSuffix": "demo en vivo (se abre en una pestaña nueva)"
+		},
+		"experience": {
+			"eyebrow": "Experiencia",
+			"title": "Desarrollador Frontend · Wipass",
+			"period": "Sept. 2025 – actualidad · Híbrido, España",
+			"description": "Una plataforma SaaS B2B que los grupos hoteleros usan para comunicarse con sus huéspedes: campañas de email, páginas de bienvenida del Wi-Fi y formularios",
+			"highlights": [
+				"Construí la primera versión del editor de campañas de email por bloques con dnd-kit, TipTap y TanStack Form, que incluye plantillas, envío programado, segmentación de audiencias y emails de prueba. Un solo cliente envía sus campañas a cientos de miles de destinatarios",
+				"Rehíce el área de ajustes (perfil, organización, propiedades, recursos de marca y remitentes) y la traduje a tres idiomas con next-intl",
+				"Trabajé en los constructores visuales de páginas de bienvenida y de formularios de varios pasos, incluido el editor de flujos con ramificaciones, hecho con React Flow",
+				"Trabajo directamente con los equipos de los clientes: implemento sus peticiones y corrijo las incidencias que detectan en producción"
+			]
 		},
 		"descriptions": {
 			"portfolio": "Esta web: un portfolio renderizado en servidor con TanStack Start, React 19 y Tailwind CSS, con tres idiomas, tema claro y oscuro, y smoke tests para cada ruta e idioma",

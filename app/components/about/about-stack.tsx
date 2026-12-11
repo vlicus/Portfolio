@@ -35,27 +35,10 @@ const aiLinks = [
 
 export function AboutStack() {
 	const { about, common } = useTranslations()
-	const { experience, stack, tools, ai } = about
+	const { stack, tools, ai } = about
 
 	return (
 		<section className='grid gap-6 lg:grid-cols-2'>
-			<div className='app-panel relative isolate overflow-hidden p-6 lg:col-span-2'>
-				<div aria-hidden className='absolute -right-24 -top-24 -z-10 size-64 rounded-full bg-cyan-300/10 blur-3xl' />
-				<p className='text-sm font-medium uppercase tracking-[0.3em] text-cyan-300'>{experience.eyebrow}</p>
-				<div className='mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1'>
-					<h2 className='text-2xl font-semibold text-white'>{experience.title}</h2>
-					<p className='font-mono text-sm text-cyan-300/70'>{experience.period}</p>
-				</div>
-				<p className='mt-3 max-w-3xl text-base leading-7 text-stone-300'>{experience.description}</p>
-				<ul className='mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2'>
-					{experience.highlights.map(highlight => (
-						<li key={highlight} className='border-l border-cyan-300/30 pl-4 text-sm leading-6 text-stone-200'>
-							{highlight}
-						</li>
-					))}
-				</ul>
-			</div>
-
 			<div className='app-panel relative isolate overflow-hidden p-6'>
 				<div
 					aria-hidden
