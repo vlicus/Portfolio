@@ -26,11 +26,12 @@ function ProjectsPage() {
 				<p className='max-w-3xl text-base leading-7 text-stone-300'>{projects.page.description}</p>
 			</section>
 
-			<section className='grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3'>
-				{projectDefinitions.map(project => (
+			<section className='grid gap-6 sm:gap-8 lg:grid-cols-2'>
+				{projectDefinitions.map((project, index) => (
 					<ProjectCard
 						key={project.title}
 						labels={projects.labels}
+						number={String(index + 1).padStart(2, '0')}
 						project={{
 							title: project.title,
 							description: projects.descriptions[project.id],
