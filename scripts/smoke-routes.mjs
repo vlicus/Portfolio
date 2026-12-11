@@ -49,3 +49,16 @@ for (const [from, to] of Object.entries(redirects)) {
 		assert.equal(new URL(response.headers.get('location'), origin).href, `${origin}${to}?lang=es`)
 	})
 }
+
+test('every URL in the sitemap answers', async () => {
+	const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf-8')
+	const paths = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(([, loc]) => new URL(loc)).map(url => url.pathname + url.search)
+
+	assert.equal(paths.length, locales.length * Object.keys(routePageKeys).length)
+
+	for (const path of paths) {
+		const response = await fetch(`${origin}${path}`, { redirect: 'manual', signal: AbortSignal.timeout(10_000) })
+
+		assert.equal(response.status, 200, path)
+	}
+})
