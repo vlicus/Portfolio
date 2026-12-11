@@ -25,7 +25,6 @@ Single-app personal portfolio: TanStack Start (Vite), React 19 with React Compil
 - `app/lib/`: content, i18n, metadata, utilities
 - `app/messages/{en,ca,es}.json`: translations
 - `app/assets/`: imported assets. `app/styles/global.css`: the only global stylesheet.
-- `src/Assets` and `legacy/` are leftovers from the old CRA app: don't import from them or add to them.
 - Import with the per-folder aliases `@components`, `@lib`, `@assets`, `@messages` and `@styles` (each maps to its folder in `app/`). There is no `@/` alias.
 
 ## Conventions
@@ -35,7 +34,7 @@ Single-app personal portfolio: TanStack Start (Vite), React 19 with React Compil
 - State: local `useState` first, lift or use context only when needed. Avoid `useEffect` except to sync with browser APIs, timers or subscriptions.
 - React Compiler is on: no `useMemo`, `useCallback` or `React.memo` without a measured need.
 - Components: `function` declarations, early returns, hooks imported directly from `react`, props destructured in the body when there are several. No `any`.
-- UI: compose from `app/components/ui` before creating anything new, merge classes with `cn()`, Tailwind utilities over custom CSS, mobile-first, keep Radix accessibility behavior. The app is dark-only: check new shadcn components against the dark background.
+- UI: compose from `app/components/ui` before creating anything new, merge classes with `cn()`, Tailwind utilities over custom CSS, mobile-first, keep Radix accessibility behavior. The app has a light and a dark theme: check new components in both.
 - Fonts come from `@fontsource`; don't `@import` Google Fonts or use `!important` on `font-family`.
 - i18n: locale lives in the `?lang=` query param. See the `i18n` skill before touching copy.
 - Formatting follows `.prettierrc` (tabs, no semicolons, single quotes, 160 columns).
