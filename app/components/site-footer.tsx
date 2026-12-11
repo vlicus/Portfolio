@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react'
 import { useTranslations } from '@lib/messages'
-import { contactEmail, footerLinks } from '@lib/site'
+import { contactEmail, socialLinks } from '@lib/site'
 
 export function SiteFooter() {
 	const { common, footer } = useTranslations()
@@ -24,7 +24,7 @@ export function SiteFooter() {
 						title={contactEmail}>
 						<Mail className='size-4' />
 					</a>
-					{footerLinks.map(({ label, href, icon: Icon }) => (
+					{socialLinks.map(({ label, href, icon: Icon }) => (
 						<a
 							key={label}
 							aria-label={`${label} ${common.profileLabel} (${common.newTabSuffix})`}
