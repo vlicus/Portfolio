@@ -21,7 +21,7 @@ All copy lives in `app/messages/en.json`, `ca.json` and `es.json`: one nested ca
 2. Values are plain strings or arrays of strings. There is no ICU, no plurals, no placeholders and no `@:` references. If copy needs a variable, split it into separate keys or ask before adding interpolation.
 3. Write each locale naturally. Don't leave English text in `ca` or `es`.
 4. No hardcoded user-facing text in components, including `aria-label`, `alt` and `title`.
-5. Top-level namespaces are `metadata`, `common` (shared labels), `nav`, `footer`, `notFound`, then one per page: `home`, `about`, `resume` and `projects`. Group a component's copy under its own object (`home.hero`, `about.ai`), not flat prefixed keys. Look for an existing key before adding one.
+5. Top-level namespaces are `metadata`, `common` (shared labels), `nav`, `footer`, `notFound`, then one per page: `home`, `about` and `projects`. Group a component's copy under its own object (`home.hero`, `about.ai`), not flat prefixed keys. Look for an existing key before adding one.
 6. Only translatable text goes in the catalogs. Values that are the same in every language (URLs, email, names, tool lists) live in `app/lib/site.ts`.
 7. `metadata.pages.<page>.title` and `.description` feed the route `head()` and are checked by `pnpm smoke`. A new route needs an entry there in all three locales, plus an entry in `routePageKeys` in `scripts/smoke-routes.mjs`.
 

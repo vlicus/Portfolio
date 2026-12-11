@@ -15,10 +15,6 @@
 			"projects": {
 				"title": "Projects",
 				"description": "Selected frontend, XR, and product-delivery projects built by Samuel Cobas"
-			},
-			"resume": {
-				"title": "Resume",
-				"description": "Resume overview and downloadable CV for Samuel Cobas, covering experience, stack, and next-step responsibilities"
 			}
 		}
 	},
@@ -32,8 +28,7 @@
 		"items": {
 			"home": "Home",
 			"about": "About",
-			"projects": "Projects",
-			"resume": "Resume"
+			"projects": "Projects"
 		},
 		"primaryLabel": "Primary navigation",
 		"mobileLabel": "Mobile navigation",
@@ -111,27 +106,6 @@
 			"proof": "This portfolio is built this way, and the setup is public",
 			"rulesLinkLabel": "Project rules",
 			"skillsLinkLabel": "Custom skills"
-		}
-	},
-	"resume": {
-		"intro": {
-			"eyebrow": "Resume",
-			"title": "Frontend Developer profile and CV access in one place",
-			"description": "Frontend Developer focused on React and TypeScript, with hands-on experience in UX refinement, API testing, and reliable product delivery",
-			"highlights": [
-				"React and TypeScript frontend development",
-				"UX-focused product thinking",
-				"Vitest and Playwright testing",
-				"API testing with Postman and foundational SQL and MongoDB knowledge"
-			]
-		},
-		"download": {
-			"title": "Open Samuel Cobas CV",
-			"description": "Click the portrait to open the current PDF in a new tab and download it only if you actually need the file",
-			"label": "Open CV PDF",
-			"ariaLabel": "Open Samuel Cobas CV as a PDF in a new tab",
-			"previewAlt": "Portrait of Samuel Cobas used as the resume preview card",
-			"tooltip": "Click to open the CV PDF"
 		}
 	},
 	"projects": {

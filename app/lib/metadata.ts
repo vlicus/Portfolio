@@ -4,7 +4,7 @@ import { getMessages } from '@lib/messages'
 import { name, siteUrl } from '@lib/site'
 import type { Theme } from '@lib/theme'
 
-export type PageKey = 'home' | 'about' | 'projects' | 'resume'
+export type PageKey = 'home' | 'about' | 'projects'
 
 export function getRootMetadata(locale: Locale) {
 	const metadata = getMessages(locale).metadata
@@ -21,8 +21,7 @@ export function getPageMetadata(locale: Locale) {
 
 const pageKeyByPath: Partial<Record<string, PageKey>> = {
 	'/about': 'about',
-	'/projects': 'projects',
-	'/resume': 'resume'
+	'/projects': 'projects'
 }
 
 export function getPageMetadataByPath(locale: Locale, path: string) {
