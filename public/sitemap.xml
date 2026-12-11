@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/?lang=es</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/?lang=ca</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/about</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/about" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/about?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/about?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/about" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/about?lang=es</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/about" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/about?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/about?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/about" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/about?lang=ca</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/about" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/about?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/about?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/about" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/projects</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/projects?lang=es</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+	</url>
+	<url>
+		<loc>https://samuel-cobas-portfolio.vercel.app/projects?lang=ca</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+		<xhtml:link rel="alternate" hreflang="es" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=es" />
+		<xhtml:link rel="alternate" hreflang="ca" href="https://samuel-cobas-portfolio.vercel.app/projects?lang=ca" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://samuel-cobas-portfolio.vercel.app/projects" />
+	</url>
+</urlset>
