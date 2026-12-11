@@ -2,10 +2,17 @@ import { useEffect, useState, type PointerEvent } from 'react'
 import { BrandMark } from '@components/brand-mark'
 import { avatarImage } from '@lib/assets'
 import { HOME_HERO_TYPING } from '@lib/constants'
+import { FolderKanban, Mail } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { useI18n } from '@lib/i18n'
+import { localeSearch } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
+import { contactEmail } from '@lib/site'
 
 export function HomeHero() {
-	const { hero } = useTranslations().home
+	const { locale } = useI18n()
+	const { home, nav, footer } = useTranslations()
+	const { hero } = home
 	return (
 		<section className='relative isolate grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-start lg:gap-14'>
 			<div aria-hidden className='absolute inset-0 -z-10'>
@@ -40,6 +47,21 @@ export function HomeHero() {
 					))}
 				</div>
 
+				<div className='flex flex-wrap gap-3'>
+					<Link
+						className='inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-50 transition hover:border-cyan-300/50 hover:bg-cyan-300/20 hover:text-white'
+						search={localeSearch(locale)}
+						to='/projects'>
+						<FolderKanban className='size-4' />
+						{nav.items.projects}
+					</Link>
+					<a
+						className='inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-stone-100 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100'
+						href={`mailto:${contactEmail}`}>
+						<Mail className='size-4' />
+						{footer.contactLabel}
+					</a>
+				</div>
 			</div>
 
 			<div className='relative mx-auto w-full max-w-md gap-4 lg:-mt-6'>
