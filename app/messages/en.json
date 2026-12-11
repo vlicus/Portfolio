@@ -51,9 +51,9 @@
 	"home": {
 		"hero": {
 			"eyebrow": "Hi there, I'm Samuel Cobas",
-			"title": "Frontend developer building reliable product experiences",
-			"description": "I build product-facing features with a focus on maintainable code, clear interfaces, quality, and the needs of real users",
-			"roles": ["Frontend Developer", "React, TypeScript & TanStack", "Product-minded Developer", "QA-aware Collaborator"],
+			"title": "Frontend developer. I build visual editors and product tools with React and TypeScript",
+			"description": "I work on a B2B SaaS for hotel groups, where I've built email, page and form editors that its clients use every day",
+			"roles": ["Frontend Developer", "React, TypeScript & TanStack", "Visual editors & forms", "Testing with Vitest & Playwright"],
 			"traits": ["React", "TypeScript", "Product Thinking"],
 			"portraitAlt": "Portrait of Samuel Cobas"
 		},
