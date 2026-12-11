@@ -51,9 +51,9 @@
 	"home": {
 		"hero": {
 			"eyebrow": "Hola, soy Samuel Cobas",
-			"title": "Desarrollador frontend centrado en construir productos digitales fiables con React y TypeScript",
-			"description": "Construyo funcionalidades orientadas a producto con foco en código mantenible, interfaces claras, calidad y necesidades reales de las personas usuarias",
-			"roles": ["Desarrollador Frontend", "React, TypeScript y TanStack", "Desarrollador orientado a producto", "Colaborador con mentalidad QA"],
+			"title": "Desarrollador frontend. Construyo editores visuales y herramientas de producto con React y TypeScript",
+			"description": "Trabajo en un SaaS B2B para grupos hoteleros, donde he construido editores de emails, páginas y formularios que usan sus clientes a diario",
+			"roles": ["Desarrollador Frontend", "React, TypeScript y TanStack", "Editores visuales y formularios", "Pruebas con Vitest y Playwright"],
 			"traits": ["React", "TypeScript", "Visión de producto"],
 			"portraitAlt": "Retrato de Samuel Cobas"
 		},
