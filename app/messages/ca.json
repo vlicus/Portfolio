@@ -60,8 +60,6 @@
 			"description": "Construeixo funcionalitats orientades a producte amb focus en codi mantenible, interfícies clares, qualitat i necessitats reals de les persones usuàries",
 			"roles": ["Desenvolupador Frontend", "React, TypeScript i TanStack", "Desenvolupador orientat a producte", "Col·laborador amb mentalitat QA"],
 			"traits": ["React", "TypeScript", "Visió de producte"],
-			"primaryCtaLabel": "Coneix-me millor",
-			"secondaryCtaLabel": "Veure el codi",
 			"portraitAlt": "Retrat de Samuel Cobas"
 		},
 		"about": {

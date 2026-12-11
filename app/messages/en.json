@@ -60,8 +60,6 @@
 			"description": "I build product-facing features with a focus on maintainable code, clear interfaces, quality, and the needs of real users",
 			"roles": ["Frontend Developer", "React, TypeScript & TanStack", "Product-minded Developer", "QA-aware Collaborator"],
 			"traits": ["React", "TypeScript", "Product Thinking"],
-			"primaryCtaLabel": "Get to know me",
-			"secondaryCtaLabel": "View source",
 			"portraitAlt": "Portrait of Samuel Cobas"
 		},
 		"about": {
