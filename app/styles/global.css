@@ -352,7 +352,13 @@ body {
 		background-image: radial-gradient(circle at top, rgba(125, 211, 252, 0.08), transparent 32%);
 	}
 
+	/* The page background is drawn by fixed layers, so the root needs its own colour for overscroll, and a colour scheme for scrollbars and form controls */
 	html {
-		@apply font-sans;
+		@apply bg-background font-sans;
+		color-scheme: dark;
+
+		@variant light {
+			color-scheme: light;
+		}
 	}
 }
