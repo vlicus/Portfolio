@@ -16,8 +16,7 @@ const locales = ['en', 'ca', 'es']
 const routePageKeys = {
 	'/': 'home',
 	'/about': 'about',
-	'/projects': 'projects',
-	'/resume': 'resume'
+	'/projects': 'projects'
 }
 
 for (const locale of locales) {
@@ -39,9 +38,14 @@ for (const locale of locales) {
 	}
 }
 
-test('/project redirects to /projects and keeps the language', async () => {
-	const response = await fetch(`${origin}/project?lang=es`, { redirect: 'manual', signal: AbortSignal.timeout(10_000) })
+// Paths that used to be pages: they must keep answering, with the language carried over
+const redirects = { '/project': '/projects', '/resume': '/' }
 
-	assert.equal(response.status, 301)
-	assert.equal(new URL(response.headers.get('location'), origin).href, `${origin}/projects?lang=es`)
-})
+for (const [from, to] of Object.entries(redirects)) {
+	test(`${from} redirects to ${to} and keeps the language`, async () => {
+		const response = await fetch(`${origin}${from}?lang=es`, { redirect: 'manual', signal: AbortSignal.timeout(10_000) })
+
+		assert.equal(response.status, 301)
+		assert.equal(new URL(response.headers.get('location'), origin).href, `${origin}${to}?lang=es`)
+	})
+}

@@ -15,10 +15,6 @@
 			"projects": {
 				"title": "Projectes",
 				"description": "Projectes seleccionats de frontend, XR i lliurament de producte desenvolupats per Samuel Cobas"
-			},
-			"resume": {
-				"title": "CV",
-				"description": "Resum del CV i descàrrega del document de Samuel Cobas, amb experiència, stack i responsabilitats que s’estan ampliant"
 			}
 		}
 	},
@@ -32,8 +28,7 @@
 		"items": {
 			"home": "Inici",
 			"about": "Sobre mi",
-			"projects": "Projectes",
-			"resume": "CV"
+			"projects": "Projectes"
 		},
 		"primaryLabel": "Navegació principal",
 		"mobileLabel": "Navegació mòbil",
@@ -111,27 +106,6 @@
 			"proof": "Aquest portfolio està fet així i la configuració és pública",
 			"rulesLinkLabel": "Regles del projecte",
 			"skillsLinkLabel": "Skills pròpies"
-		}
-	},
-	"resume": {
-		"intro": {
-			"eyebrow": "CV",
-			"title": "Perfil de Desenvolupador Frontend i accés al CV en un únic lloc",
-			"description": "Desenvolupador Frontend centrat en React i TypeScript, amb experiència pràctica en millora d’UX, testing d’APIs i lliurament fiable de producte",
-			"highlights": [
-				"Desenvolupament frontend amb React i TypeScript",
-				"Pensament de producte orientat a UX",
-				"Testing amb Vitest i Playwright",
-				"Testing d’APIs amb Postman i coneixements bàsics de SQL i MongoDB"
-			]
-		},
-		"download": {
-			"title": "Obrir el CV de Samuel Cobas",
-			"description": "Fes clic a la foto per obrir el PDF actual en una pestanya nova i descarregar-lo només si realment necessites el fitxer",
-			"label": "Obrir PDF del CV",
-			"ariaLabel": "Obrir el CV de Samuel Cobas en PDF en una pestanya nova",
-			"previewAlt": "Retrat de Samuel Cobas utilitzat com a targeta de vista prèvia del CV",
-			"tooltip": "Fes clic per obrir el PDF del CV"
 		}
 	},
 	"projects": {
