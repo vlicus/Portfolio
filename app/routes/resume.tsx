@@ -1,22 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { Page } from '@components/page-shell'
-import { ResumePanel } from '@components/resume/resume-panel'
-import { defaultLocale, validateRootSearch } from '@lib/locale'
-import { createPageHead } from '@lib/metadata'
+import { validateRootSearch } from '@lib/locale'
 
+// The resume page is gone (the header offers the CV download): old links land on the home page, language included
 export const Route = createFileRoute('/resume')({
 	validateSearch: validateRootSearch,
-	loaderDeps: ({ search }) => ({ lang: search.lang }),
-	loader: ({ deps }) => deps.lang ?? defaultLocale,
-	head: ({ loaderData }) => createPageHead(loaderData ?? defaultLocale, '/resume', 'resume'),
-	component: ResumePage
+	beforeLoad: ({ search }) => {
+		throw redirect({ to: '/', search, statusCode: 301 })
+	}
 })
-
-function ResumePage() {
-	return (
-		<Page className='max-w-6xl gap-16'>
-			<ResumePanel />
-		</Page>
-	)
-}
