@@ -1,8 +1,8 @@
-import { alquilerSeguroImage, pokeFinderImage, portfolioImage, vrTourImage } from '@lib/assets'
+import { alquilerSeguroImage, pokeFinderImage, portfolioImage, productGridEditorImage, vrTourImage } from '@lib/assets'
 import { portfolioRepoUrl, siteUrl } from '@lib/site'
 
 export type ProjectDefinition = {
-	id: 'portfolio' | 'pokefinder' | 'lsbuVrTour' | 'secureRent'
+	id: 'portfolio' | 'productGridEditor' | 'pokefinder' | 'lsbuVrTour' | 'secureRent'
 	title: string
 	image: string
 	// Tool names are the same in every language, so they live here and not in the message catalogs
@@ -29,6 +29,14 @@ export const projectDefinitions: ProjectDefinition[] = [
 		stack: ['TypeScript', 'React 19', 'TanStack Start', 'Tailwind CSS'],
 		github: portfolioRepoUrl,
 		demo: siteUrl
+	},
+	{
+		id: 'productGridEditor',
+		title: 'Product Grid Editor',
+		image: productGridEditorImage,
+		stack: ['TypeScript', 'Next.js', 'Zustand', 'dnd-kit', 'Vitest'],
+		github: 'https://github.com/vlicus/product-grid-editor',
+		demo: 'https://product-grid-editor.vercel.app'
 	},
 	{
 		id: 'pokefinder',
