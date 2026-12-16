@@ -1,11 +1,11 @@
 {
 	"metadata": {
-		"siteTitle": "Samuel Cobas Portfolio",
+		"siteTitle": "Samuel Cobas · Frontend Developer",
 		"siteKeywords": "Samuel Cobas, frontend developer, portfolio, React, TypeScript",
 		"ogImageAlt": "Preview image for the Samuel Cobas portfolio website",
 		"pages": {
 			"home": {
-				"title": "Samuel Cobas Portfolio",
+				"title": "Samuel Cobas · Frontend Developer",
 				"description": "Product-minded frontend developer portfolio with selected projects, background, and resume"
 			},
 			"about": {
