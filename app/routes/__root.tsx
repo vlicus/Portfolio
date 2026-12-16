@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import '@styles/global.css'
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
-
+import { Analytics } from '@vercel/analytics/react'
 import { AppBackground } from '@components/app-background'
 import { SiteFooter } from '@components/site-footer'
 import { SiteHeader } from '@components/site-header'
@@ -60,6 +60,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 					</div>
 				</div>
 				<Scripts />
+				<Analytics />
 			</body>
 		</html>
 	)
