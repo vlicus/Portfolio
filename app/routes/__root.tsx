@@ -6,9 +6,9 @@ import { AppBackground } from '@components/app-background'
 import { SiteFooter } from '@components/site-footer'
 import { SiteHeader } from '@components/site-header'
 import { I18nProvider, useI18n } from '@lib/i18n'
-import { defaultLocale, localeSearch, validateRootSearch } from '@lib/locale'
+import { defaultLocale, locales, localeSearch, validateRootSearch } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
-import { createRootHead, themeColors } from '@lib/metadata'
+import { createRootHead, ogLocales, themeColors } from '@lib/metadata'
 import { getTheme } from '@lib/theme'
 import { cn } from '@lib/utils'
 
@@ -43,6 +43,12 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 			<head>
 				{/* Browsers take the first theme-color that matches, so this one wins over the default in the head when the visitor has no theme cookie and prefers light. The router drops a second meta with the same name, hence it lives here. */}
 				<meta content={themeColors[theme ?? 'light']} media='(prefers-color-scheme: light)' name='theme-color' />
+				{/* The router also keeps only one meta per property, and every other language needs its own og:locale:alternate */}
+				{locales
+					.filter(other => other !== locale)
+					.map(other => (
+						<meta key={other} content={ogLocales[other]} property='og:locale:alternate' />
+					))}
 				<HeadContent />
 			</head>
 			<body className='min-h-screen bg-transparent text-stone-100 antialiased'>

@@ -1,11 +1,11 @@
 {
 	"metadata": {
-		"siteTitle": "Samuel Cobas Portfolio",
+		"siteTitle": "Samuel Cobas · Desenvolupador frontend",
 		"siteKeywords": "Samuel Cobas, desenvolupador frontend, portfoli, React, TypeScript",
 		"ogImageAlt": "Imatge de previsualització del portfolio de Samuel Cobas",
 		"pages": {
 			"home": {
-				"title": "Samuel Cobas Portfolio",
+				"title": "Samuel Cobas · Desenvolupador frontend",
 				"description": "Portfoli de desenvolupament frontend orientat a producte amb projectes seleccionats, context professional i CV"
 			},
 			"about": {
