@@ -1,6 +1,7 @@
 export { default as aboutImage } from '@assets/about.png'
 export { default as avatarImage } from '@assets/avatar.png'
 export { default as alquilerSeguroImage } from '@assets/Projects/Alquiler_Seguro_Laptop.png'
+export { default as beaconImage } from '@assets/Projects/Beacon_Laptop.png'
 export { default as portfolioImage } from '@assets/Projects/Portfolio_Laptop.png'
 export { default as pokeFinderImage } from '@assets/Projects/Pokefinder_Laptop.png'
 export { default as productGridEditorImage } from '@assets/Projects/Product_Grid_Editor_Laptop.png'
