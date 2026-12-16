@@ -1,8 +1,8 @@
-import { alquilerSeguroImage, pokeFinderImage, portfolioImage, productGridEditorImage, vrTourImage } from '@lib/assets'
+import { alquilerSeguroImage, beaconImage, pokeFinderImage, portfolioImage, productGridEditorImage, vrTourImage } from '@lib/assets'
 import { portfolioRepoUrl, siteUrl } from '@lib/site'
 
 export type ProjectDefinition = {
-	id: 'portfolio' | 'productGridEditor' | 'pokefinder' | 'lsbuVrTour' | 'secureRent'
+	id: 'portfolio' | 'beacon' | 'productGridEditor' | 'pokefinder' | 'lsbuVrTour' | 'secureRent'
 	title: string
 	image: string
 	// Tool names are the same in every language, so they live here and not in the message catalogs
@@ -29,6 +29,14 @@ export const projectDefinitions: ProjectDefinition[] = [
 		stack: ['TypeScript', 'React 19', 'TanStack Start', 'Tailwind CSS'],
 		github: portfolioRepoUrl,
 		demo: siteUrl
+	},
+	{
+		id: 'beacon',
+		title: 'Beacon',
+		image: beaconImage,
+		stack: ['TypeScript', 'Next.js', 'Supabase', 'TanStack Query', 'Tailwind CSS'],
+		github: 'https://github.com/vlicus/beacon',
+		demo: 'https://beacon-radar-ai.vercel.app'
 	},
 	{
 		id: 'productGridEditor',

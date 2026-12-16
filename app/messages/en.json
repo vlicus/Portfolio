@@ -120,6 +120,7 @@
 		},
 		"descriptions": {
 			"portfolio": "This site: a server-rendered portfolio built with TanStack Start, React 19 and Tailwind CSS, with three languages, light and dark themes, and smoke tests for every route and locale",
+			"beacon": "A job board for remote tech roles open to applicants in Spain, refreshed twice a day from Himalayas, with URL-synced filters that your own AI can fill in from your CV",
 			"productGridEditor": "A drag-and-drop editor for building product grids from row templates, with the layout synced to the URL and saved grids kept in local storage",
 			"pokefinder": "A JavaScript web app that loads Pokemon data from the PokeAPI, supports fast search, and surfaces detailed profiles with stats and imagery",
 			"lsbuVrTour": "A browser-based campus experience built with A-Frame and WebXR, designed to let users explore university spaces through immersive 360 scenes",
@@ -127,6 +128,7 @@
 		},
 		"roles": {
 			"portfolio": "Solo project: design, development and deployment",
+			"beacon": "Solo project: scraper, database, API, frontend and deployment",
 			"productGridEditor": "Solo project built as a technical challenge: architecture, development and testing",
 			"pokefinder": "Team project. I handled the PokeAPI integration, data normalisation and frontend polish",
 			"lsbuVrTour": "Team project. I was responsible for all the development and technical implementation, and for presenting the project",
