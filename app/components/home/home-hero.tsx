@@ -194,7 +194,7 @@ function TypedRoleLine({ roles }: { roles: readonly string[] }) {
 
 	return (
 		<div className='min-h-12'>
-			<div className='inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-stone-100 backdrop-blur'>
+			<div className='inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-stone-100'>
 				{/* Screen readers get the whole list once: a live region here would announce every keystroke, forever */}
 				<span className='sr-only'>{roles.join(', ')}</span>
 				<span aria-hidden className='truncate font-medium text-white motion-reduce:hidden'>

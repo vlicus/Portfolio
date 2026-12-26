@@ -20,7 +20,7 @@ export const APP_BACKGROUND_GLOWS = [
 		left: '-8rem',
 		top: '6rem',
 		size: '24rem',
-		background: 'rgba(34, 211, 238, 0.12)',
+		background: 'radial-gradient(closest-side, rgba(34, 211, 238, 0.12) 40%, 60%, transparent)',
 		delay: '0s',
 		duration: '24s',
 		className: 'hidden sm:block'
@@ -30,7 +30,7 @@ export const APP_BACKGROUND_GLOWS = [
 		left: 'auto',
 		top: '22%',
 		size: '30rem',
-		background: 'rgba(56, 189, 248, 0.1)',
+		background: 'radial-gradient(closest-side, rgba(56, 189, 248, 0.1) 40%, 60%, transparent)',
 		delay: '1.8s',
 		duration: '28s',
 		className: '-right-40'
@@ -40,7 +40,7 @@ export const APP_BACKGROUND_GLOWS = [
 		left: '28%',
 		top: '72%',
 		size: '18rem',
-		background: 'rgba(255, 255, 255, 0.05)',
+		background: 'radial-gradient(closest-side, rgba(255, 255, 255, 0.05) 40%, 60%, transparent)',
 		delay: '0.8s',
 		duration: '22s',
 		className: 'hidden md:block'
@@ -50,7 +50,7 @@ export const APP_BACKGROUND_GLOWS = [
 		left: '6%',
 		top: '120%',
 		size: '26rem',
-		background: 'rgba(34, 211, 238, 0.1)',
+		background: 'radial-gradient(closest-side, rgba(34, 211, 238, 0.1) 40%, 60%, transparent)',
 		delay: '1.2s',
 		duration: '26s',
 		className: ''
@@ -60,7 +60,7 @@ export const APP_BACKGROUND_GLOWS = [
 		left: 'auto',
 		top: '180%',
 		size: '28rem',
-		background: 'rgba(56, 189, 248, 0.1)',
+		background: 'radial-gradient(closest-side, rgba(56, 189, 248, 0.1) 40%, 60%, transparent)',
 		delay: '0.4s',
 		duration: '30s',
 		className: '-right-32'
@@ -97,7 +97,7 @@ export const APP_BACKGROUND_BEAMS = [
 		top: '8%',
 		width: '24rem',
 		height: '32rem',
-		background: 'linear-gradient(180deg, rgba(34,211,238,0.12), rgba(34,211,238,0))',
+		background: 'radial-gradient(ellipse 50% 100% at 50% 0%, rgba(34,211,238,0.12), transparent)',
 		rotate: '-14deg',
 		delay: '0s',
 		duration: '26s',
@@ -109,7 +109,7 @@ export const APP_BACKGROUND_BEAMS = [
 		top: '22%',
 		width: '20rem',
 		height: '28rem',
-		background: 'linear-gradient(180deg, rgba(125,211,252,0.1), rgba(125,211,252,0))',
+		background: 'radial-gradient(ellipse 50% 100% at 50% 0%, rgba(125,211,252,0.1), transparent)',
 		rotate: '18deg',
 		delay: '1.2s',
 		duration: '24s',

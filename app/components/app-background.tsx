@@ -28,11 +28,12 @@ export function AppBackground() {
 				</div>
 				<div className='absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.03),transparent_20%,transparent_75%,rgba(255,255,255,0.025))]' />
 				<div className='absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_46%,rgba(2,6,23,0.28)_100%)] light:hidden' />
+				{/* The beams and glows fade through their own gradients, scaled up to the area a 64px blur used to cover: a filter on these moving layers was redrawn every frame and made desktop scrolling stutter. */}
 				<div className='app-scroll-drift absolute inset-0 [--scroll-drift:-900px]'>
 					{APP_BACKGROUND_BEAMS.map(beam => (
 						<div
 							key={beam.key}
-							className={`app-ambient-float absolute blur-3xl ${beam.className}`}
+							className={`app-ambient-float absolute scale-160 ${beam.className}`}
 							style={{
 								left: beam.left,
 								top: beam.top,
@@ -49,7 +50,7 @@ export function AppBackground() {
 					{APP_BACKGROUND_GLOWS.map(glow => (
 						<div
 							key={glow.key}
-							className={`app-ambient-float absolute rounded-full blur-3xl ${glow.className}`}
+							className={`app-ambient-float absolute scale-160 ${glow.className}`}
 							style={{
 								left: glow.left,
 								top: glow.top,
