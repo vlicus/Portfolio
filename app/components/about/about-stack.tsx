@@ -54,7 +54,7 @@ export function AboutStack() {
 				<PillList items={coreStack} tone='accent' />
 			</div>
 
-			<div className='rounded-[1.75rem] border border-sky-300/20 bg-slate-950/25 p-6 backdrop-blur'>
+			<div className='rounded-[1.75rem] border border-sky-300/20 bg-slate-950/25 p-6'>
 				<h2 className='text-2xl font-semibold text-white'>{tools.title}</h2>
 				<PillList items={toolStack} tone='muted' />
 			</div>

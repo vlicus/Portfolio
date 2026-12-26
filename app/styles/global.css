@@ -91,7 +91,7 @@
 
 /* Shared card surface: tinted with the page palette instead of white glass, so it follows both themes. */
 @utility app-panel {
-	@apply rounded-[1.75rem] border border-cyan-300/12 bg-slate-950/55 shadow-xl shadow-slate-950/30 backdrop-blur;
+	@apply rounded-[1.75rem] border border-cyan-300/12 bg-slate-950/70 shadow-xl shadow-slate-950/30;
 }
 
 @utility app-ambient-float {

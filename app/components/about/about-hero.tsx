@@ -74,7 +74,7 @@ export function AboutHero() {
 			</Accordion>
 
 			{/* shortcut: about illustration hidden for now, uncomment to bring it back
-			<div className='overflow-hidden rounded-4xl border border-white/10 bg-white/5 p-4 shadow-xl shadow-slate-950/30 backdrop-blur'>
+			<div className='overflow-hidden rounded-4xl border border-white/10 bg-white/5 p-4 shadow-xl shadow-slate-950/30'>
 				<img alt={illustrationAlt} className='w-full object-contain' decoding='async' loading='lazy' src={aboutImage} />
 			</div> */}
 		</section>
