@@ -1,12 +1,12 @@
-import { useSoftwareRendering } from '@components/hooks/use-software-rendering'
+import { useLiteEffects } from '@components/hooks/use-lite-effects'
 import { ParticleField } from '@components/particle-field'
 import { APP_BACKGROUND_BEAMS, APP_BACKGROUND_GLOWS, APP_BACKGROUND_NODES, APP_BACKGROUND_STREAKS } from '@lib/constants'
 
 export function AppBackground() {
-	const softwareRendering = useSoftwareRendering()
+	const liteEffects = useLiteEffects()
 
-	// Without a GPU, blending this full-screen fixed layer with the page on every frame halves the scroll frame rate; the plain page background stays
-	if (softwareRendering) return null
+	// Without a GPU, or on a slow device, this full-screen layer and its animations halve the scroll frame rate; the plain page background stays
+	if (liteEffects) return null
 
 	return (
 		<>
