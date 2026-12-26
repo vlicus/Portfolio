@@ -1,7 +1,13 @@
+import { useSoftwareRendering } from '@components/hooks/use-software-rendering'
 import { ParticleField } from '@components/particle-field'
 import { APP_BACKGROUND_BEAMS, APP_BACKGROUND_GLOWS, APP_BACKGROUND_NODES, APP_BACKGROUND_STREAKS } from '@lib/constants'
 
 export function AppBackground() {
+	const softwareRendering = useSoftwareRendering()
+
+	// Without a GPU, blending this full-screen fixed layer with the page on every frame halves the scroll frame rate; the plain page background stays
+	if (softwareRendering) return null
+
 	return (
 		<>
 			<div aria-hidden className='pointer-events-none fixed inset-0 -z-10 overflow-hidden'>
