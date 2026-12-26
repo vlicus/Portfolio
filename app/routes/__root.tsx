@@ -9,6 +9,7 @@ import { I18nProvider, useI18n } from '@lib/i18n'
 import { defaultLocale, locales, localeSearch, validateRootSearch } from '@lib/locale'
 import { useTranslations } from '@lib/messages'
 import { createRootHead, ogLocales, themeColors } from '@lib/metadata'
+import { tagWithRef } from '@lib/ref'
 import { getTheme } from '@lib/theme'
 import { cn } from '@lib/utils'
 
@@ -66,7 +67,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 					</div>
 				</div>
 				<Scripts />
-				<Analytics />
+				<Analytics beforeSend={tagWithRef} />
 			</body>
 		</html>
 	)
