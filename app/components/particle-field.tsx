@@ -9,6 +9,12 @@ const SPEED_PX = 0.25
 // The field moves at a fraction of the scroll speed, so it reads as a distant layer instead of sticking to the screen.
 const SCROLL_FACTOR = 0.3
 const OFFSCREEN = -9999
+// Lines are grouped by opacity into this many steps, one stroke per step instead of one per line
+const ALPHA_STEPS = 16
+// The strongest line, the one touching the pointer
+const MAX_LINE_ALPHA = 0.5
+// Thin lines at opacity 0.5 look the same at 1.5x as at 2x, with about half the pixels to draw
+const MAX_PIXEL_RATIO = 1.5
 
 type Point = { x: number; y: number; vx: number; vy: number }
 
@@ -30,21 +36,22 @@ export function ParticleField() {
 		let lastTime = 0
 		let lastScroll = 0
 
-		const line = (from: { x: number; y: number }, to: { x: number; y: number }, alpha: number) => {
-			context.globalAlpha = alpha
-			context.beginPath()
-			context.moveTo(from.x, from.y)
-			context.lineTo(to.x, to.y)
-			context.stroke()
-		}
+		// The colour comes from the canvas text colour; reading it is a style lookup, so it happens only when the theme can change
+		let color = getComputedStyle(canvas).color
 
 		const draw = () => {
 			context.clearRect(0, 0, width, height)
-			// The colour comes from the canvas text colour, read every frame so the field follows the theme
-			const color = getComputedStyle(canvas).color
-
 			context.strokeStyle = color
 			context.fillStyle = color
+
+			const lines = Array.from({ length: ALPHA_STEPS }, () => new Path2D())
+			const dots = new Path2D()
+			const line = (from: { x: number; y: number }, to: { x: number; y: number }, alpha: number) => {
+				const path = lines[Math.min(ALPHA_STEPS - 1, Math.floor((alpha / MAX_LINE_ALPHA) * ALPHA_STEPS))]
+
+				path.moveTo(from.x, from.y)
+				path.lineTo(to.x, to.y)
+			}
 
 			points.forEach((point, index) => {
 				const pointerDistance = Math.hypot(point.x - pointer.x, point.y - pointer.y)
@@ -58,11 +65,22 @@ export function ParticleField() {
 					if (distance < LINK_DISTANCE_PX) line(point, other, 0.22 * (1 - distance / LINK_DISTANCE_PX))
 				}
 
-				context.globalAlpha = 0.7
-				context.beginPath()
-				context.arc(point.x, point.y, 1.6, 0, Math.PI * 2)
-				context.fill()
+				dots.moveTo(point.x + 1.6, point.y)
+				dots.arc(point.x, point.y, 1.6, 0, Math.PI * 2)
 			})
+
+			lines.forEach((path, step) => {
+				context.globalAlpha = ((step + 0.5) / ALPHA_STEPS) * MAX_LINE_ALPHA
+				context.stroke(path)
+			})
+			context.globalAlpha = 0.7
+			context.fill(dots)
+		}
+
+		const readColor = () => {
+			color = getComputedStyle(canvas).color
+			// A still field (reduced motion) redraws in the new colour; a moving one picks it up on its next frame
+			if (!frame) draw()
 		}
 
 		// scale keeps the speed the same on 60Hz and 120Hz screens
@@ -116,7 +134,7 @@ export function ParticleField() {
 		}
 
 		const resize = () => {
-			const ratio = Math.min(window.devicePixelRatio, 2)
+			const ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
 
 			width = canvas.clientWidth
 			height = canvas.clientHeight
@@ -150,14 +168,21 @@ export function ParticleField() {
 		}
 
 		const resizeObserver = new ResizeObserver(resize)
+		// The theme is a class on <html>, or the system scheme when the visitor never chose one
+		const themeObserver = new MutationObserver(readColor)
+		const colorScheme = window.matchMedia('(prefers-color-scheme: light)')
 
 		resizeObserver.observe(canvas)
+		themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+		colorScheme.addEventListener('change', readColor)
 		window.addEventListener('pointermove', handlePointerMove, { passive: true })
 		document.documentElement.addEventListener('pointerleave', handlePointerLeave)
 
 		return () => {
 			stop()
 			resizeObserver.disconnect()
+			themeObserver.disconnect()
+			colorScheme.removeEventListener('change', readColor)
 			window.removeEventListener('pointermove', handlePointerMove)
 			document.documentElement.removeEventListener('pointerleave', handlePointerLeave)
 		}
