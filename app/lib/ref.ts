@@ -24,8 +24,10 @@ function sessionRef(fromUrl: string): string | null {
 }
 
 // Internal links rebuild the search, so ?ref= only survives the first page: the session keeps it for the rest of the visit
-export function tagWithRef(event: BeforeSendEvent): BeforeSendEvent {
+export function tagWithRef(event: BeforeSendEvent): BeforeSendEvent | null {
 	const url = new URL(event.url)
+	// The private panel is not a visit, and the first URL it opens carries the key
+	if (url.pathname.startsWith('/admin')) return null
 	const ref = sessionRef(normalizeRef(url.searchParams.get('ref') ?? ''))
 	url.searchParams.delete('ref')
 	if (ref) url.pathname = `/ref/${ref}${url.pathname === '/' ? '' : url.pathname}`
