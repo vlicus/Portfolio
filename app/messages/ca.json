@@ -120,7 +120,7 @@
 		},
 		"descriptions": {
 			"portfolio": "Aquest web: un portfolio renderitzat al servidor amb TanStack Start, React 19 i Tailwind CSS, amb tres idiomes, tema clar i fosc, i smoke tests per a cada ruta i idioma",
-			"beacon": "Un portal de feina amb ofertes tech en remot obertes a candidats des d'Espanya, actualitzat dues vegades al dia des de Himalayas, amb filtres sincronitzats a la URL que la teva pròpia IA pot omplir a partir del teu CV",
+			"beacon": "Un cercador gratuït de feina tech per a Espanya i Llatinoamèrica que reuneix ofertes de 9 fonts i s'actualitza dues vegades al dia, amb filtres que es comparteixen per URL i seguiment de candidatures desat només al navegador",
 			"productGridEditor": "Un editor drag-and-drop per muntar graelles de productes a partir de plantilles de fila, amb la disposició sincronitzada a la URL i les graelles desades al navegador",
 			"pokefinder": "Una aplicació web en JavaScript que carrega dades de Pokemon des de la PokeAPI, permet una cerca ràpida i mostra perfils detallats amb estadístiques i imatges",
 			"lsbuVrTour": "Una experiència de campus al navegador construïda amb A-Frame i WebXR, pensada perquè els usuaris explorin espais universitaris amb escenes immersives de 360 graus",
