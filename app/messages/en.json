@@ -53,7 +53,7 @@
 		"hero": {
 			"eyebrow": "Hi there, I'm Samuel Cobas",
 			"title": "Frontend developer. I build visual editors and product tools with React and TypeScript",
-			"description": "I work on a B2B SaaS for hotel groups, where I've built email, page and form editors that its clients use every day",
+			"description": "I have worked on a B2B SaaS for hotel groups, where I built email, page and form editors that its clients use every day",
 			"roles": ["Frontend Developer", "React, TypeScript & TanStack", "Visual editors & forms", "Testing with Vitest & Playwright"],
 			"traits": ["React", "TypeScript", "Product Thinking"],
 			"portraitAlt": "Portrait of Samuel Cobas"
@@ -68,7 +68,7 @@
 		"paragraphTitles": ["Core focus", "Experience", "How I work", "Collaboration"],
 		"paragraphs": [
 			"Frontend development is my core focus, with React and TypeScript at the center. I also work with API integrations, Postman, SQL and MongoDB when a feature crosses the frontend boundary",
-			"I work as a frontend developer on a B2B SaaS product for the hospitality sector, contributing across implementation, UX refinement, testing, documentation, and client support while keeping the product and its users in view",
+			"I have worked as a frontend developer on a B2B SaaS product for the hospitality sector, contributing across implementation, UX refinement, testing, documentation, and client support while keeping the product and its users in view",
 			"I organize the work, review designs and user flows, clarify open questions, propose an approach, implement the feature, and test the result with Vitest and Playwright. I also work with Git through focused atomic branches",
 			"I collaborate with design on UX improvements, with product on the clearest user flow, and with QA through direct application testing. When a feature is unclear, I review it with design first, then technical leadership and product"
 		],
@@ -109,13 +109,13 @@
 		"experience": {
 			"eyebrow": "Experience",
 			"title": "Frontend Developer · Wipass",
-			"period": "Sep 2025 – Present · Hybrid, Spain",
+			"period": "Sep 2025 – Dec 2026 · Hybrid, Spain",
 			"description": "A B2B SaaS platform that hotel groups use to communicate with their guests: email campaigns, Wi-Fi welcome pages and forms",
 			"highlights": [
 				"Built the first version of the block-based email campaign editor with dnd-kit, TipTap and TanStack Form, including templates, scheduled sending, audience segmentation and test emails. A single client sends its campaigns to hundreds of thousands of recipients",
 				"Rebuilt the settings area (profile, organisation, properties, brand assets and senders) and translated it into three languages with next-intl",
 				"Worked on the visual builders for guest welcome pages and multi-step forms, including the branching flow editor built with React Flow",
-				"I work directly with client teams: I implement their requests and fix the issues they report in production"
+				"Worked directly with client teams: implemented their requests and fixed the issues they reported in production"
 			]
 		},
 		"descriptions": {

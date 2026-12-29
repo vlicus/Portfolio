@@ -53,7 +53,7 @@
 		"hero": {
 			"eyebrow": "Hola, soc Samuel Cobas",
 			"title": "Desenvolupador frontend. Construeixo editors visuals i eines de producte amb React i TypeScript",
-			"description": "Treballo en un SaaS B2B per a grups hotelers, on he construït editors d’emails, pàgines i formularis que els seus clients fan servir cada dia",
+			"description": "He treballat en un SaaS B2B per a grups hotelers, on vaig construir editors d’emails, pàgines i formularis que els seus clients fan servir cada dia",
 			"roles": ["Desenvolupador Frontend", "React, TypeScript i TanStack", "Editors visuals i formularis", "Proves amb Vitest i Playwright"],
 			"traits": ["React", "TypeScript", "Visió de producte"],
 			"portraitAlt": "Retrat de Samuel Cobas"
@@ -68,7 +68,7 @@
 		"paragraphTitles": ["El meu focus", "Experiència", "Com treballo", "Col·laboració"],
 		"paragraphs": [
 			"El desenvolupament frontend és el meu focus principal, amb React i TypeScript al centre. També treballo amb integracions d’APIs, Postman, SQL i MongoDB quan una funcionalitat creua els límits del frontend",
-			"Treballo com a desenvolupador frontend en un producte SaaS B2B per al sector hoteler, participant en desenvolupament, millora d’UX, testing, documentació i suport a clients, mantenint presents el producte i les persones usuàries",
+			"He treballat com a desenvolupador frontend en un producte SaaS B2B per al sector hoteler, participant en desenvolupament, millora d’UX, testing, documentació i suport a clients, mantenint presents el producte i les persones usuàries",
 			"Organitzo la feina, reviso dissenys i fluxos d’usuari, resolc dubtes, plantejo un enfocament, implemento la funcionalitat i provo el resultat amb Vitest i Playwright. També treballo amb Git mitjançant branques atòmiques i enfocades",
 			"Col·laboro amb disseny en millores d’UX, amb producte per definir el flux més clar i amb QA mitjançant proves directes a l’aplicació. Quan una funcionalitat no és clara, la reviso primer amb disseny, després amb el lideratge tècnic i finalment amb producte"
 		],
@@ -109,13 +109,13 @@
 		"experience": {
 			"eyebrow": "Experiència",
 			"title": "Desenvolupador Frontend · Wipass",
-			"period": "Set. 2025 – actualitat · Híbrid, Espanya",
+			"period": "Set. 2025 – des. 2026 · Híbrid, Espanya",
 			"description": "Una plataforma SaaS B2B que els grups hotelers fan servir per comunicar-se amb els seus hostes: campanyes d’email, pàgines de benvinguda del Wi-Fi i formularis",
 			"highlights": [
 				"Vaig construir la primera versió de l’editor de campanyes d’email per blocs amb dnd-kit, TipTap i TanStack Form, que inclou plantilles, enviament programat, segmentació d’audiències i emails de prova. Un sol client envia les seves campanyes a centenars de milers de destinataris",
 				"Vaig refer l’àrea de configuració (perfil, organització, propietats, recursos de marca i remitents) i la vaig traduir a tres idiomes amb next-intl",
 				"Vaig treballar en els constructors visuals de pàgines de benvinguda i de formularis de diversos passos, inclòs l’editor de fluxos amb ramificacions, fet amb React Flow",
-				"Treballo directament amb els equips dels clients: implemento les seves peticions i corregeixo les incidències que detecten en producció"
+				"Vaig treballar directament amb els equips dels clients: vaig implementar les seves peticions i vaig corregir les incidències que detectaven en producció"
 			]
 		},
 		"descriptions": {
